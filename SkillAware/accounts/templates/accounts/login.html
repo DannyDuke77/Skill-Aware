@@ -1,0 +1,37 @@
+{% extends "core/base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto p-8 bg-white rounded-2xl shadow-lg">
+    <h2 class="text-2xl font-bold mb-4">Login</h2>
+    <form method="post" action="." class="space-y-6">
+            {% csrf_token %}
+
+            {% if form.errors or form.non_field_errors %}
+                <div class="bg-red-100 text-red-600 text-sm p-4 rounded">
+                    {% for field in form %}
+                        {% for error in field.errors %}<p>{{ error }}</p>{% endfor %}
+                    {% endfor %}
+                    {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+                </div>
+            {% endif %}
+
+            <div>
+                <label for="{{ form.username.id_for_label }}" class="block mb-2 text-sm font-medium text-gray-700">Username or ID number</label>
+                {{ form.username }}
+            </div>
+
+            <div>
+                <label for="password-input" class="block mb-2 text-sm font-medium text-gray-700">Password</label>
+                <div class="flex items-center">
+                    {{ form.password }}
+                </div>
+            </div>
+
+            <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded">
+                Log In
+            </button>
+        </form>
+</div>
+{% endblock %}

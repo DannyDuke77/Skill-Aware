@@ -1,0 +1,20 @@
+{% extends "core/base.html" %}
+
+{% block title %}Search Groups{% endblock %}
+
+{% block content %}
+
+<div class="max-w-3xl flex mx-auto items-center justify-between space-x-4 px-4 py-6 bg-white mb-8">    
+    <!-- Search Form -->    
+    <form method="GET" action="{% url 'groups:search_groups' %}" class="mb-6 w-full">
+        <div class="flex">
+            <input type="text" name="q" placeholder="Search groups..."
+                    class="flex-1 px-4 py-2 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <button type="submit" class="px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-r-lg">Search</button>
+        </div>
+    </form>
+</div>
+
+{% include "groups/partials/groups_listing.html" %}
+
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "core/base.html" %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto px-6 py-10">
+    <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight">Profile</h1>
+</div>
+
+<div>
+    <h2>My Groups</h2>
+    
+    {% include "groups/partials/groups_listing.html" %}
+
+{% endblock %}
