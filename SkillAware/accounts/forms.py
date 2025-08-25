@@ -5,7 +5,7 @@ from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 
-from .models import Userprofile
+from .models import Userprofile, Skill
 
 INPUT_CLASSES = "w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-400 focus:outline-none"
 
@@ -129,3 +129,10 @@ class CustomUserCreationForm(UserCreationForm):
                 year_of_study=self.cleaned_data['year_of_study'],
             )
         return user
+    
+class MultiSkillForm(forms.Form):
+    skills = forms.MultipleChoiceField(
+        choices=sorted(Skill.SKILL_CHOICES, key=lambda x: x[1]),
+        widget=forms.CheckboxSelectMultiple
+    )
+        

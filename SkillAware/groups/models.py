@@ -27,6 +27,8 @@ class Group(models.Model):
         # Only generate link if private and link is empty
         if self.is_private and not self.link:
             self.link = self._generate_unique_link()
+        elif not self.is_private and self.link:
+            self.link = None
         super().save(*args, **kwargs)
 
     def _generate_unique_link(self):

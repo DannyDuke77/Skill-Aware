@@ -4,13 +4,75 @@
 
 {% block content %}
 
-<div class="max-w-7xl mx-auto px-6 py-10">
-    <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight">Profile</h1>
-</div>
+<div class="max-w-7xl mx-auto px-6 py-10 space-y-10">
 
-<div>
-    <h2>My Groups</h2>
-    
-    {% include "groups/partials/groups_listing.html" %}
+    <!-- Profile Header Card -->
+    <div class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-2xl shadow-lg p-8 text-white relative overflow-hidden">
+        <div class="flex items-center gap-6">
+            <!-- Avatar -->
+            <div class="h-20 w-20 rounded-full bg-white text-indigo-600 flex items-center justify-center text-2xl font-bold shadow-md">
+                {{ request.user.first_name|first|upper }}{{ request.user.last_name|first|upper }}
+            </div>
+            <!-- Info -->
+            <div>
+                <h1 class="text-3xl font-extrabold">{{ request.user.get_full_name|default:request.user.username }}</h1>
+                <p class="text-indigo-100">@{{ request.user.username }}</p>
+                <p class="text-indigo-100">{{ request.user.email }}</p>
+            </div>
+        </div>
+        <!-- Decorative shapes -->
+        <div class="absolute right-0 top-0 opacity-20 text-9xl font-extrabold">✦</div>
+    </div>
+
+    <!-- My Skills -->
+    <div class="bg-white p-6 border-t border-gray-300">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                My Skills <span class="text-lg text-gray-500">({{ request.user.profile.skills.count }})</span>
+            </h2>
+            <a href="{% url 'accounts:add_user_skills' %}" 
+               class="text-sm px-4 py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 shadow-md transition">
+                + Add Skill
+            </a>
+        </div>
+        <div class="flex flex-wrap gap-2">
+            {% for skill in request.user.profile.skills.all %}
+                <div class="flex items-center bg-indigo-100 text-indigo-800 text-sm font-medium px-3 py-1 rounded-full shadow-lg">
+                    <p>{{ skill }}</p>
+                    <a href="{% url 'accounts:remove_user_skill' skill.skill %}" class="ml-2 hover:text-indigo-600 transition hover:scale-160 cursor-pointer ease-in">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.0" stroke="currentColor" class="size-4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                        </svg>
+                    </a>
+                </div>
+            {% empty %}
+                <p class="text-gray-500 italic">No skills added yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- My Groups -->
+    <div class="bg-white p-6 border-t border-gray-300">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5V4H2v16h5m10 0v-6h-6v6m6 0H9" />
+                </svg>
+                My Groups
+            </h2>
+            <p class="text-sm text-gray-500 flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 7.125C2.25 6.504 2.754 6 3.375 6h6c.621 0 1.125.504 1.125 1.125v3.75c0 .621-.504 1.125-1.125 1.125h-6a1.125 1.125 0 0 1-1.125-1.125v-3.75ZM14.25 8.625c0-.621.504-1.125 1.125-1.125h5.25c.621 0 1.125.504 1.125 1.125v8.25c0 .621-.504 1.125-1.125 1.125h-5.25a1.125 1.125 0 0 1-1.125-1.125v-8.25ZM3.75 16.125c0-.621.504-1.125 1.125-1.125h5.25c.621 0 1.125.504 1.125 1.125v2.25c0 .621-.504 1.125-1.125 1.125h-5.25a1.125 1.125 0 0 1-1.125-1.125v-2.25Z" />
+                </svg>
+                Total: <span class="font-semibold text-gray-700">{{ request.user.profile.groups.count }}</span>
+            </p>
+        </div>
+        {% include "groups/partials/groups_listing.html" %}
+    </div>
+
+</div>
 
 {% endblock %}

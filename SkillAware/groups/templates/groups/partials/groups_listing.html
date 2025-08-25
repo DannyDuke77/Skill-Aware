@@ -53,7 +53,7 @@
                         {% if user.profile in group.members.all %}
                             <a href="{% url 'groups:group_details' group.uuid %}" 
                             class="block w-full text-center bg-gray-100 text-gray-800 py-2.5 px-4 rounded-xl font-medium hover:bg-gray-200 transition">
-                                You are a Member
+                                You are a member
                             </a>
                         {% else %}
                             <a href="{% url 'groups:group_details' group.uuid %}" 
@@ -69,8 +69,7 @@
     {% else %}
         <!-- Empty State -->
         <div class="mt-12 text-center">
-            <p class="text-gray-600 text-lg">No groups available yet. 🚀 Be the first to 
-               <a href="{% url 'groups:create_group' %}" class="text-blue-600 font-semibold hover:underline">create one</a>!
+            <p class="text-gray-600 text-lg">No groups available yet!
             </p>
         </div>
     {% endif %}

@@ -1,0 +1,26 @@
+{% extends "core/base.html" %}
+
+{% block title %}Add Skill{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto mt-10 p-6 bg-white rounded-xl shadow-md">
+    <h1 class="text-2xl font-bold mb-4">Add a Skill</h1>
+    <form method="post">
+        {% csrf_token %}
+        <div class="grid grid-cols-4 gap-2">
+            {% for checkbox in form.skills %}
+                <label class="flex items-center space-x-2">
+                    {{ checkbox.tag }}
+                    <span>{{ checkbox.choice_label }}</span>
+                </label>
+            {% endfor %}
+        </div>
+
+        <button type="submit" 
+                class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg">
+            Save Skills
+        </button>
+    </form>
+
+</div>
+{% endblock %}

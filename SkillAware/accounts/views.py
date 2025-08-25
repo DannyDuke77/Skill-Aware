@@ -3,7 +3,9 @@ from django.contrib import messages
 from django.shortcuts import redirect
 from django.contrib.auth import login, logout
 
-from .forms import CustomUserCreationForm, loginForm
+from .forms import CustomUserCreationForm, loginForm, MultiSkillForm
+
+from .models import Userprofile, Skill
 
 from groups.models import GroupMembership
 
@@ -46,9 +48,28 @@ def profile_view(request):
     my_groups = request.user.profile.groups.all()
     
     return render(request, 'accounts/profile_view.html', {
-        'groups': my_groups
+        'groups': my_groups,
     })
 
-def add_your_skills(request):
-    
-    return render(request, 'accounts/profile_view.html')
+def new_user_skills(request):
+    if request.method == 'POST':
+        form = MultiSkillForm(request.POST)
+        if form.is_valid():
+            selected_skills = form.cleaned_data['skills']
+            profile = request.user.profile
+
+            for skill_code in selected_skills:
+                skill_obj, created = Skill.objects.get_or_create(skill=skill_code)
+                profile.skills.add(skill_obj)
+
+            return redirect('accounts:profile_view')
+    else:
+        form = MultiSkillForm()
+
+    return render(request, 'accounts/add_user_skill.html', {'form': form})
+
+def remove_user_skill(request, skill):
+    skill = Skill.objects.get(skill=skill)
+    request.user.profile.skills.remove(skill)
+
+    return redirect('accounts:profile_view')

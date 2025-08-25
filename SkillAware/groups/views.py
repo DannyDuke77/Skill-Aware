@@ -14,14 +14,15 @@ from .forms import GroupForm
 
 # Create your views here.
 def groups_view(request):
-    groups = Group.objects.all().filter(is_private=False)[:10]
+    groups = Group.objects.all().filter(is_private=False).order_by('-created_at')[:10]
 
     return render(request, 'groups/groups.html', {
-        'groups': groups
+        'groups': groups,
     })
 
 @login_required
 def create_group(request):
+    form_title = "Create Group"
     if request.method == 'POST':
         form = GroupForm(request.POST)
         if form.is_valid():
@@ -40,10 +41,12 @@ def create_group(request):
 
     return render(request, 'groups/create_group.html', {
         'form': form,
+        'form_title': form_title
         })
 
 @login_required
 def edit_group(request, uuid): 
+    form_title = "Edit Group"
     group = get_object_or_404(Group, uuid=uuid)
 
     if request.method == 'POST':
@@ -57,6 +60,7 @@ def edit_group(request, uuid):
     return render(request, 'groups/create_group.html', {
         'form': form,
         'group': group,
+        'form_title': form_title
     })
 
 @login_required
@@ -117,7 +121,7 @@ def remove_member(request, group_uuid, user_uuid):
     membership = GroupMembership.objects.get(user=user, group=group)
     membership.delete()
 
-    messages.success(request, "Member has been successfully removed from the group.")
+    messages.success(request, f"You have successfully removed { user } from { group }.")
 
     return redirect('groups:group_details', uuid=group_uuid)
 
