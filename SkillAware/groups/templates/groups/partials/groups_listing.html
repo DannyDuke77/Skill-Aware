@@ -53,7 +53,12 @@
                         {% if user.profile in group.members.all %}
                             <a href="{% url 'groups:group_details' group.uuid %}" 
                             class="block w-full text-center bg-gray-100 text-gray-800 py-2.5 px-4 rounded-xl font-medium hover:bg-gray-200 transition">
-                                You are a member
+                                You are a 
+                                {% for membership in group.groupmembership_set.all %}
+                                    {% if membership.user == user.profile %}
+                                        {{ membership.get_role_display }}
+                                    {% endif %}
+                                {% endfor %}
                             </a>
                         {% else %}
                             <a href="{% url 'groups:group_details' group.uuid %}" 

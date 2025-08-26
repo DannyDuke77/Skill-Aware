@@ -7,7 +7,7 @@ from .forms import CustomUserCreationForm, loginForm, MultiSkillForm
 
 from .models import Userprofile, Skill
 
-from groups.models import GroupMembership
+from groups.models import Group
 
 # Create your views here.
 def signup(request):
@@ -46,9 +46,14 @@ def logout_view(request):
 
 def profile_view(request):
     my_groups = request.user.profile.groups.all()
+    profile = request.user.profile
+    created_groups = Group.objects.filter(created_by=profile)
+    member_groups = Group.objects.filter(members=profile).exclude(created_by=profile)
     
     return render(request, 'accounts/profile_view.html', {
         'groups': my_groups,
+        'created_groups': created_groups,
+        'member_groups': member_groups
     })
 
 def new_user_skills(request):

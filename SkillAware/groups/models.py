@@ -5,7 +5,6 @@ import secrets
 from django.utils.text import slugify
 import itertools
 
-
 from accounts.models import Userprofile
 
 # Create your models here.
@@ -17,6 +16,7 @@ class Group(models.Model):
     is_private = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    created_by = models.ForeignKey(Userprofile, on_delete=models.SET_NULL, null=True, blank=True, related_name="created_groups")
 
     members = models.ManyToManyField(Userprofile, through="GroupMembership", related_name="groups")
 

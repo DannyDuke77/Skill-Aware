@@ -25,11 +25,14 @@
     </div>
 
     <!-- My Skills -->
-    <div class="bg-white p-6 border-t border-gray-300">
+    <div class="bg-white p-6 border-t border-gray-300 rounded-2xl shadow-md">
         <div class="flex justify-between items-center mb-6">
             <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48" id="Workspace-Premium--Streamline-Rounded-Material" class="size-6" stroke-width="2.0" stroke="currentColor">
+                    <desc>
+                        Workspace Premium Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path fill="currentColor" d="m24 23.85 -3.8 2.85c-0.1667 0.1 -0.325 0.1 -0.475 0 -0.15 -0.1 -0.1917 -0.2333 -0.125 -0.4l1.45 -4.65 -3.9 -3.05c-0.1667 -0.1 -0.2083 -0.2333 -0.125 -0.4 0.0833 -0.1667 0.2083 -0.25 0.375 -0.25h4.7l1.55 -4.8c0.0667 -0.1667 0.1833 -0.25 0.35 -0.25s0.2833 0.0833 0.35 0.25l1.5 4.8h4.75c0.1667 0 0.2917 0.0833 0.375 0.25 0.0833 0.1667 0.0417 0.3 -0.125 0.4l-3.9 3.05 1.4 4.65c0.0667 0.1667 0.0333 0.3 -0.1 0.4 -0.1333 0.1 -0.2833 0.1 -0.45 0L24 23.85Zm0 18.2 -9.8 3.3c-0.4667 0.1667 -0.9167 0.0917 -1.35 -0.225 -0.4333 -0.3167 -0.65 -0.725 -0.65 -1.225V30.8c-1.5 -1.5667 -2.575 -3.2833 -3.225 -5.15C8.325 23.7833 8 21.9 8 20c0 -4.5333 1.53333 -8.3333 4.6 -11.4C15.6667 5.53333 19.4667 4 24 4c4.5333 0 8.3333 1.53333 11.4 4.6C38.4667 11.6667 40 15.4667 40 20c0 1.9 -0.325 3.7833 -0.975 5.65 -0.65 1.8667 -1.725 3.5833 -3.225 5.15v13.1c0 0.5 -0.2167 0.9083 -0.65 1.225 -0.4333 0.3167 -0.8833 0.3917 -1.35 0.225l-9.8 -3.3ZM24 33c3.6333 0 6.7083 -1.2583 9.225 -3.775C35.7417 26.7083 37 23.6333 37 20c0 -3.6333 -1.2583 -6.7083 -3.775 -9.225C30.7083 8.25833 27.6333 7 24 7c-3.6333 0 -6.7083 1.25833 -9.225 3.775C12.2583 13.2917 11 16.3667 11 20c0 3.6333 1.2583 6.7083 3.775 9.225C17.2917 31.7417 20.3667 33 24 33Zm-8.8 8.8 8.8 -2.75 8.8 2.75v-8.55c-1.3333 0.9667 -2.7667 1.6667 -4.3 2.1 -1.5333 0.4333 -3.0333 0.65 -4.5 0.65s-2.9667 -0.2167 -4.5 -0.65 -2.9667 -1.1333 -4.3 -2.1v8.55Z" stroke-width="1"></path>
                 </svg>
                 My Skills <span class="text-lg text-gray-500">({{ request.user.profile.skills.count }})</span>
             </h2>
@@ -55,23 +58,46 @@
     </div>
 
     <!-- My Groups -->
-    <div class="bg-white p-6 border-t border-gray-300">
+    <div class="bg-white p-6 border-t border-gray-200 rounded-2xl shadow-md">
         <div class="flex justify-between items-center mb-6">
             <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5V4H2v16h5m10 0v-6h-6v6m6 0H9" />
-                </svg>
                 My Groups
             </h2>
-            <p class="text-sm text-gray-500 flex items-center gap-1">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
+            <p class="text-sm text-gray-500 flex items-center gap-1 bg-gray-100 px-3 py-1 rounded-full shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5 text-purple-500">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 7.125C2.25 6.504 2.754 6 3.375 6h6c.621 0 1.125.504 1.125 1.125v3.75c0 .621-.504 1.125-1.125 1.125h-6a1.125 1.125 0 0 1-1.125-1.125v-3.75ZM14.25 8.625c0-.621.504-1.125 1.125-1.125h5.25c.621 0 1.125.504 1.125 1.125v8.25c0 .621-.504 1.125-1.125 1.125h-5.25a1.125 1.125 0 0 1-1.125-1.125v-8.25ZM3.75 16.125c0-.621.504-1.125 1.125-1.125h5.25c.621 0 1.125.504 1.125 1.125v2.25c0 .621-.504 1.125-1.125 1.125h-5.25a1.125 1.125 0 0 1-1.125-1.125v-2.25Z" />
                 </svg>
                 Total: <span class="font-semibold text-gray-700">{{ request.user.profile.groups.count }}</span>
             </p>
         </div>
-        {% include "groups/partials/groups_listing.html" %}
+
+        <!-- Groups I Have Created -->
+        <div class="mb-8">
+            <h3 class="mb-4 text-xl font-semibold text-indigo-600 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.0" stroke="currentColor" class="size-5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.05 4.575a1.575 1.575 0 1 0-3.15 0v3m3.15-3v-1.5a1.575 1.575 0 0 1 3.15 0v1.5m-3.15 0 .075 5.925m3.075.75V4.575m0 0a1.575 1.575 0 0 1 3.15 0V15M6.9 7.575a1.575 1.575 0 1 0-3.15 0v8.175a6.75 6.75 0 0 0 6.75 6.75h2.018a5.25 5.25 0 0 0 3.712-1.538l1.732-1.732a5.25 5.25 0 0 0 1.538-3.712l.003-2.024a.668.668 0 0 1 .198-.471 1.575 1.575 0 1 0-2.228-2.228 3.818 3.818 0 0 0-1.12 2.687M6.9 7.575V12m6.27 4.318A4.49 4.49 0 0 1 16.35 15m.002 0h-.002" />
+                </svg>
+                Groups I Have Created
+            </h3>
+            <div class="bg-gray-50 p-4 rounded-xl shadow-inner">
+                {% include "groups/partials/groups_listing.html" with groups=created_groups %}
+            </div>
+        </div>
+
+        <!-- Groups I have joined -->
+        <div class="p-6 border-t border-gray-200">
+            <h3 class="mb-4 text-xl font-semibold text-pink-600 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48" id="Bookmark-Add--Streamline-Rounded-Material" class="size-6" stroke-width="2.0" stroke="currentColor">
+                    <path fill="currentColor" d="m24 36 -9.8 4.2c-1 0.4333 -1.95 0.354 -2.85 -0.238 -0.9 -0.5917 -1.35 -1.429 -1.35 -2.512V8.75c0 -0.8 0.3 -1.5 0.9 -2.1 0.6 -0.6 1.3 -0.9 2.1 -0.9h13c0.425 0 0.7813 0.14467 1.069 0.434 0.2873 0.289 0.431 0.64733 0.431 1.075 0 0.42733 -0.1437 0.78267 -0.431 1.066 -0.2877 0.28333 -0.644 0.425 -1.069 0.425H13v28.7l11 -4.65 11 4.65v-15.2c0 -0.425 0.1447 -0.7813 0.434 -1.069 0.289 -0.2873 0.6473 -0.431 1.075 -0.431 0.4273 0 0.7827 0.1437 1.066 0.431 0.2833 0.2877 0.425 0.644 0.425 1.069v15.2c0 1.083 -0.45 1.9203 -1.35 2.512 -0.9 0.592 -1.85 0.6713 -2.85 0.238L24 36Zm0 -27.25H13h14.5H24Zm11 4.5h-3c-0.425 0 -0.7812 -0.1447 -1.0685 -0.434 -0.2877 -0.289 -0.4315 -0.6473 -0.4315 -1.075 0 -0.4273 0.1438 -0.7827 0.4315 -1.066 0.2873 -0.2833 0.6435 -0.425 1.0685 -0.425h3v-3c0 -0.425 0.1447 -0.78133 0.434 -1.069 0.289 -0.28733 0.6473 -0.431 1.075 -0.431 0.4273 0 0.7827 0.14367 1.066 0.431 0.2833 0.28767 0.425 0.644 0.425 1.069v3h3c0.425 0 0.7813 0.1447 1.069 0.434 0.2873 0.289 0.431 0.6473 0.431 1.075 0 0.4273 -0.1437 0.7827 -0.431 1.066 -0.2877 0.2833 -0.644 0.425 -1.069 0.425h-3v3c0 0.425 -0.1447 0.7812 -0.434 1.0685 -0.289 0.2877 -0.6473 0.4315 -1.075 0.4315 -0.4273 0 -0.7827 -0.1438 -1.066 -0.4315 -0.2833 -0.2873 -0.425 -0.6435 -0.425 -1.0685v-3Z" stroke-width="1"></path>
+                </svg>
+                Groups I Have Joined
+            </h3>
+            <div class="bg-gray-50 p-4 rounded-xl shadow-inner">
+                {% include "groups/partials/groups_listing.html" with groups=member_groups %}
+            </div>
+        </div>
     </div>
+
 
 </div>
 
