@@ -3,10 +3,10 @@
 {% block title %}{{ group.name }}{% endblock %}
 
 {% block content %}
-<div class="max-w-6xl mx-auto space-y-10">
+<div class="mx-auto space-y-10">
 
     <!-- 🌟 Group Header -->
-    <div class="relative top-8 md:top-0 rounded-2xl bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 text-white p-8 shadow-xl">
+    <div class="rounded-2xl bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 text-white p-8 shadow-xl">
         <div class="flex justify-between items-center">
             <div class="flex items-center gap-3">
                 <div class="flex flex-col gap-1">
@@ -99,75 +99,120 @@
                 </svg> Total: <span class="font-semibold">{{ group.members.count }}</span></p>
         </div>
 
-        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {% for membership in group.groupmembership_set.all %}
-                <li class="flex justify-between items-center p-4 bg-gray-50 hover:bg-gray-100 rounded-xl border shadow-sm transition">
-                    <div>
-                        <span class="font-medium text-gray-800">{{ membership.user.user.get_full_name|default:membership.user.user.username }}</span>
-                        <span class="block text-xs text-gray-500">Joined: {{ membership.joined_at }}</span>
-                    </div>
+        {% if user.profile in group.members.all %}
+            <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {% for membership in group.groupmembership_set.all %}
+                    <li class="flex justify-between items-center p-4 bg-gray-50 hover:bg-gray-100 rounded-xl border shadow-sm transition">
+                        <div>
+                            <span class="font-medium text-gray-800">{{ membership.user.user.get_full_name|default:membership.user.user.username }}</span>
+                            <span class="block text-xs text-gray-500">Joined: {{ membership.joined_at }}</span>
+                        </div>
 
-                    <div class="flex items-center space-x-2">
-                        <span class="px-3 py-1 text-xs font-semibold rounded-full
-                                    {% if membership.role == 'group_leader' %}
-                                        bg-yellow-200 text-yellow-800
-                                    {% else %}
-                                        bg-blue-200 text-blue-800
-                                    {% endif %}">
-                            {{ membership.get_role_display }}
-                        </span>
+                        <div class="flex items-center space-x-2">
+                            <span class="px-3 py-1 text-xs font-semibold rounded-full
+                                        {% if membership.role == 'group_leader' %}
+                                            bg-yellow-200 text-yellow-800
+                                        {% else %}
+                                            bg-blue-200 text-blue-800
+                                        {% endif %}">
+                                {{ membership.get_role_display }}
+                            </span>
 
-                        {% if is_leader and membership.user != user.profile %}
-                            <a href="{% url 'groups:remove_member' group.uuid membership.user.id %}" 
-                               onclick="return confirm('Are you sure you want to remove this member? All tasks assigned to them will be deleted.');"
-                               class="p-1 bg-red-500 hover:bg-red-600 rounded-full text-white shadow hover:shadow-md transition duration-300 hover:scale-120 transform">
-                               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.0" stroke="currentColor" class="size-5">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
-                                </svg>
-                            </a>
-                        {% endif %}
-                    </div>
-                </li>
-            {% empty %}
-                <li class="text-gray-500 italic">No members yet.</li>
-            {% endfor %}
-        </ul>
+                            {% if is_leader and membership.user != user.profile %}
+                                <a href="{% url 'groups:remove_member' group.uuid membership.user.uuid %}" 
+                                onclick="return confirm('Are you sure you want to remove this member? All tasks assigned to them will be deleted.');"
+                                class="p-1 bg-red-500 hover:bg-red-600 rounded-full text-white shadow hover:shadow-md transition duration-300 hover:scale-120 transform">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.0" stroke="currentColor" class="size-5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                                    </svg>
+                                </a>
+                            {% endif %}
+                        </div>
+                    </li>
+                {% empty %}
+                    <li class="text-gray-500 italic">No members yet.</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-gray-500 italic text-center">You need to be a member of the group to view members.</p>
+        {% endif %}
     </div>
 
     <!-- ✅ Tasks Section -->
-    <div class="p-6 border-t border-gray-300">
-        <div class="flex justify-between items-center mb-5">
-            <h2 class="text-2xl font-bold">Tasks ({{ group.tasks.count }})</h2>
+    <div class="p-6 border-t border-gray-200 bg-gray-50">
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 tracking-tight">Tasks ({{ group.tasks.count }})</h2>
             {% if is_leader %}
-                <a href="#"
-                class="text-sm px-3 py-1.5 rounded-lg bg-indigo-100 text-indigo-700 hover:bg-indigo-200 transition">
-                + Add Task
+                <a href="{% url 'tasks:create_task' group.uuid %}"
+                class="inline-flex items-center px-5 py-2 rounded-xl bg-indigo-600 text-white text-sm font-medium shadow hover:bg-indigo-700 transition">
+                Add Task
                 </a>                
             {% endif %}
         </div>
 
-        <ul class="space-y-4">
-            {% for task in group.tasks.all %}
-                <li class="p-5 rounded-xl border hover:shadow-md transition bg-gray-50">
-                    <div class="flex justify-between items-center mb-2">
-                        <h3 class="font-bold text-lg text-gray-900">{{ task.title }}</h3>
-                        {% if task.deadline %}
-                            <span class="text-xs px-2 py-1 bg-red-100 text-red-700 rounded-full">
-                                ⏰ {{ task.deadline }}
-                            </span>
-                        {% endif %}
-                    </div>
-                    <p class="text-gray-600 text-sm mb-2">{{ task.description|truncatewords:20 }}</p>
-                    {% if task.assigned_to %}
-                        <p class="text-sm text-gray-500">
-                            👤 Assigned to: <span class="font-medium">{{ task.assigned_to.user.username }}</span>
+        {% if user.profile in group.members.all %}
+            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {% for task in group.tasks.all %}
+                    <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-lg transition border border-gray-200 flex flex-col justify-between">
+                        
+                        <!-- Task Header -->
+                        <div class="mb-4">
+                            <h3 class="text-lg font-semibold text-gray-900">{{ task.title }}</h3>
+                            {% if task.deadline %}
+                                <span class="mt-2 inline-block text-xs px-3 py-1 rounded-full bg-red-100 text-red-700 font-medium">
+                                    Deadline: {{ task.deadline }}
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        <!-- Description -->
+                        <p class="text-sm text-gray-600 mb-6 line-clamp-3">
+                            {{ task.description|truncatewords:18 }}
                         </p>
-                    {% endif %}
-                </li>
-            {% empty %}
-                <li class="text-gray-500 italic">No tasks created yet.</li>
-            {% endfor %}
-        </ul>
+
+                        <!-- Footer -->
+                        <div class="flex items-center justify-between text-sm mb-4">
+                            {% if task.assigned_to %}
+                                <p class="text-gray-500">{{ task.assigned_to.count }} user{{ task.assigned_to.count|pluralize }} assigned</p>
+                            {% else %}
+                                <p class="text-gray-400 italic">Unassigned</p>
+                            {% endif %}
+
+                            <span class="px-3 py-1 rounded-full text-xs font-medium
+                                {% if task.is_completed %}
+                                    bg-green-100 text-green-700
+                                {% else %}
+                                    bg-yellow-100 text-yellow-700
+                                {% endif %}">
+                                {{ task.is_completed|yesno:"Completed,In Progress" }}
+                            </span>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="flex gap-2">
+                            {% if is_leader %}
+                                <a href="#"
+                                class="flex-1 text-center px-4 py-2 rounded-lg text-sm bg-gray-100 text-gray-700 hover:bg-gray-200 transition font-medium">
+                                Edit
+                                </a>
+                                <a href="{% url 'tasks:assign_task' group.uuid task.slug %}"
+                                class="flex-1 text-center px-4 py-2 rounded-lg text-sm bg-blue-100 text-blue-700 hover:bg-blue-200 transition font-medium">
+                                Assign
+                                </a>
+                            {% endif %}
+                            <a href="{% url 'tasks:task_detail' group.uuid task.slug %}"
+                            class="flex-1 text-center px-4 py-2 rounded-lg text-sm bg-indigo-600 text-white hover:bg-indigo-700 transition shadow font-medium">
+                            View
+                            </a>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="col-span-full text-gray-500 italic text-center">No tasks created yet.</p>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-gray-500 italic text-center">You need to be a member of the group to view tasks.</p>
+        {% endif %}
     </div>
 </div>
 {% endblock %}

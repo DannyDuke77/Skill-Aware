@@ -15,8 +15,10 @@ def signup(request):
         form = CustomUserCreationForm(request.POST)
         if form.is_valid():
             user = form.save()
-            messages.success(request, f"User {user.first_name + ' ' + user.last_name} created successfully. You can now log in.")
-            return redirect('accounts:login')
+            messages.success(request, f"User {user.first_name + ' ' + user.last_name} created successfully. Please add your skills.")
+
+            login(request, user)
+            return redirect('accounts:add_user_skills')
     else:
         form = CustomUserCreationForm()
 
@@ -57,6 +59,8 @@ def profile_view(request):
     })
 
 def new_user_skills(request):
+    user_skills = list(request.user.profile.skills.values_list("skill", flat=True))
+
     if request.method == 'POST':
         form = MultiSkillForm(request.POST)
         if form.is_valid():
@@ -67,14 +71,21 @@ def new_user_skills(request):
                 skill_obj, created = Skill.objects.get_or_create(skill=skill_code)
                 profile.skills.add(skill_obj)
 
+            messages.success(request, "Skills added successfully.")
+
             return redirect('accounts:profile_view')
     else:
         form = MultiSkillForm()
 
-    return render(request, 'accounts/add_user_skill.html', {'form': form})
+    return render(request, 'accounts/add_user_skill.html', {
+        'form': form,
+        'user_skills': user_skills
+    })
 
 def remove_user_skill(request, skill):
     skill = Skill.objects.get(skill=skill)
     request.user.profile.skills.remove(skill)
+
+    messages.success(request, "Skill removed successfully.")
 
     return redirect('accounts:profile_view')

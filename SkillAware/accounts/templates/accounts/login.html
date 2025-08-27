@@ -29,7 +29,11 @@
                 </div>
             </div>
 
-            <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded">
+            <p class="mt-4">
+                Don't have an account? <a href="{% url 'accounts:signup' %}" class="text-blue-500">Sign Up</a>
+            </p>
+
+            <button class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded">
                 Log In
             </button>
         </form>

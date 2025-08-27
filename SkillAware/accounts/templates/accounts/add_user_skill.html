@@ -3,24 +3,101 @@
 {% block title %}Add Skill{% endblock %}
 
 {% block content %}
-<div class="max-w-3xl mx-auto mt-10 p-6 bg-white rounded-xl shadow-md">
-    <h1 class="text-2xl font-bold mb-4">Add a Skill</h1>
+<div class="w-full mx-auto">
+    <!-- Header Row -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+        <!-- Title -->
+        <h1 class="text-3xl font-extrabold text-gray-800 tracking-tight">
+            Add a Skill
+        </h1>
+
+        <!-- Color Key -->
+        <div class="flex items-center gap-6 bg-white border border-gray-200 shadow-sm 
+                    px-4 py-3 rounded-xl">
+            <h2 class="text-base font-semibold text-gray-700">Legend:</h2>
+            <div class="flex flex-wrap gap-5 text-sm text-gray-600">
+                
+                <!-- Selected -->
+                <div class="flex items-center gap-2">
+                    <span class="w-4 h-4 rounded-full bg-indigo-600 border border-indigo-600"></span>
+                    <span>Selected</span>
+                </div>
+                
+                <!-- Already Saved -->
+                <div class="flex items-center gap-2">
+                    <span class="w-4 h-4 rounded-full bg-cyan-600 border border-cyan-600"></span>
+                    <span>Already Saved</span>
+                </div>
+                
+                <!-- Not Selected -->
+                <div class="flex items-center gap-2">
+                    <span class="w-4 h-4 rounded-full bg-gray-100 border border-gray-300"></span>
+                    <span>Not Selected</span>
+                </div>
+            </div>
+        </div>
+    </div>
     <form method="post">
         {% csrf_token %}
-        <div class="grid grid-cols-4 gap-2">
+    
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {% for checkbox in form.skills %}
-                <label class="flex items-center space-x-2">
-                    {{ checkbox.tag }}
-                    <span>{{ checkbox.choice_label }}</span>
-                </label>
+            <label class="cursor-pointer group">
+                <!-- Hidden Checkbox -->
+                <input type="checkbox" name="{{ form.skills.name }}" value="{{ checkbox.data.value }}"
+                    {% if checkbox.data.selected %} checked {% endif %}
+                    class="peer hidden">
+
+                <!-- Card -->
+                <div class="flex flex-col items-center justify-center text-gray-700 gap-2 p-4
+                            border rounded-xl shadow-sm transition-all duration-300
+                            hover:shadow-xl hover:-translate-y-1 hover:text-indigo-600
+                            peer-checked:bg-indigo-600 peer-checked:text-white peer-checked:border-indigo-600
+
+                            {% if checkbox.data.value in user_skills %} 
+                                bg-cyan-600 text-white border-cyan-600 
+                            {% else %}
+                                hover:bg-indigo-50
+                            {% endif %}
+                            ">
+                    
+                    <!-- Checkbox Circle -->
+                    <span class="flex items-center justify-center w-10 h-10 rounded-full 
+                                 bg-gray-100 text-gray-400 transition-all duration-300
+                                 peer-checked:bg-white peer-checked:text-indigo-600
+                                 group-hover:scale-110">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" 
+                            stroke-width="2" stroke="currentColor" class="size-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" 
+                                d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 
+                                    0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 
+                                    3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 
+                                    3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296
+                                    A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068
+                                    a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 
+                                    3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 
+                                    3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 
+                                    3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" />
+                        </svg>
+                    </span>
+
+                    <!-- Skill Label -->
+                    <span class="font-medium text-sm sm:text-base text-center">
+                        {{ checkbox.choice_label }}
+                    </span>
+                </div>
+            </label>
             {% endfor %}
         </div>
-
+        
+        <!-- Save Button -->
         <button type="submit" 
-                class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg">
-            Save Skills
+                class="mt-6 w-full sm:w-auto bg-gradient-to-r from-indigo-600 to-blue-500 
+                       text-white px-4 py-3 rounded-xl shadow-lg hover:shadow-xl 
+                       hover:scale-105 active:scale-95 transition-all duration-300 
+                       font-semibold tracking-wide">
+            💾 Save Skills
         </button>
     </form>
-
 </div>
 {% endblock %}

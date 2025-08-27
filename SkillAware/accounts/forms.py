@@ -135,4 +135,9 @@ class MultiSkillForm(forms.Form):
         choices=sorted(Skill.SKILL_CHOICES, key=lambda x: x[1]),
         widget=forms.CheckboxSelectMultiple
     )
-        
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['skills'].widget.attrs.update({
+            'class': 'space-y-3',
+        })

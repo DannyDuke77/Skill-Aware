@@ -1,0 +1,47 @@
+{% extends "core/base.html" %}
+
+{% block title %}Assign Users{% endblock %}
+
+{% block content %}
+<div class="mx-auto px-6 py-10 space-y-10">
+    
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-6">
+        <h1 class="text-3xl font-extrabold text-gray-800">
+            Assign Users to "{{ task.title }}"
+        </h1>
+    </div>
+
+    <!-- Form Card -->
+    <form method="POST" class="space-y-6">
+        {% csrf_token %}
+
+        <!-- Assigned Users -->
+        <div class="space-y-2 mb-6 border rounded-lg px-4 pt-4 pb-6 bg-gray-50 shadow-lg">
+            <h2 class="text-lg font-semibold text-gray-700">
+                Select Group Members
+            </h2>
+            <p class="text-sm text-gray-500 mb-4">The system has recommended the following users based on their skills and the skills required for this task</p>
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+                {% for user in form.assigned_to %}
+                    <label class="flex justify-between items-center p-4 bg-gray-50 hover:bg-gray-100 rounded-xl border shadow-sm transition">
+                        <span>{{ user }}</span>
+                    </label>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex justify-end gap-4">
+            <a href="{% url 'groups:group_details' group.uuid %}"
+                class="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition">
+                Cancel
+            </a>
+            <button type="submit"
+                    class="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">
+                Save Assignments
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

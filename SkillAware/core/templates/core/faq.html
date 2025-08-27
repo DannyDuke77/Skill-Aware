@@ -1,0 +1,146 @@
+{% extends "core/base.html" %}
+
+{% block title %}FAQ{% endblock %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto px-6 py-10">
+    
+    <!-- Page Header -->
+    <div class="flex items-center justify-between mb-10">
+        <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h1>
+    </div>
+
+    <!-- Page Content -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- What is SkillAware -->
+        <div class="bg-white p-6 border-t border-gray-200 rounded-2xl shadow-md">
+            <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">   
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                What is SkillAware?
+            </h2>
+            <details class="group mt-3">
+                <summary class="flex items-center text-sm text-blue-600 cursor-pointer hover:text-blue-800 hover:underline underline-offset-2 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 group-open:rotate-90 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                    <span class="group-open:hidden">View Details</span>
+                    <span class="hidden group-open:inline">Hide Details</span>
+                </summary>
+                <div class="mt-3 pl-5 border-l-2 border-indigo-600">
+                    <p class="text-gray-600 mt-2">SkillAware is a group project management system for university students that focuses on matching tasks to members' skills. Unlike generic tools, SkillAware ensures fair workload distribution by considering what each member is good at, helping groups stay productive and organized.</p>
+                </div>
+            </details>
+        </div>
+
+        <!-- How to use SkillAware -->
+        <div class="bg-white p-6 border-t border-gray-200 rounded-2xl shadow-md">
+            <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">   
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                How to use SkillAware?
+            </h2>
+            <details class="group mt-3">
+                <summary class="flex items-center text-sm text-blue-600 cursor-pointer hover:text-blue-800 hover:underline underline-offset-2 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 group-open:rotate-90 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                    <span class="group-open:hidden">View Details</span>
+                    <span class="hidden group-open:inline">Hide Details</span>
+                </summary>
+                <div class="mt-3 pl-5 border-l-2 border-indigo-600">
+                    <p class="text-gray-600 mt-2">Students create an account, set up their profile with skills, and either form or join a group. Group leaders can create tasks and SkillAware will recommend the most suitable members to assign based on their skills. Members can then work on the tasks, submit their work (files, links, or reports), and leaders can review and approve the submissions.</p>
+                </div>
+            </details>
+        </div>
+
+        <!-- Why use -->
+        <div class="bg-white p-6 border-t border-gray-200 rounded-2xl shadow-md">
+            <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">   
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Why use SkillAware?
+            </h2>
+            <details class="group mt-3">
+                <summary class="flex items-center text-sm text-blue-600 cursor-pointer hover:text-blue-800 hover:underline underline-offset-2 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 group-open:rotate-90 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                    <span class="group-open:hidden">View Details</span>
+                    <span class="hidden group-open:inline">Hide Details</span>
+                </summary>
+                <div class="mt-3 pl-5 border-l-2 border-indigo-600">
+                    <ul class="list-disc pl-6 text-gray-600 mt-2 space-y-1">
+                    <li>Reduces conflicts caused by unequal workload.</li>
+                    <li>Improves collaboration through skill-based assignments.</li>
+                    <li>Helps groups meet deadlines more effectively.</li>
+                    <li>Encourages fairness and accountability in group projects.</li>
+                </ul>
+                </div>
+            </details>
+        </div>
+
+        <!-- How does it work -->
+        <div class="bg-white p-6 border-t border-gray-200 rounded-2xl shadow-md">
+            <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">   
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                How does SkillAware work?
+            </h2>
+            <details class="group mt-3">
+                <summary class="flex items-center text-sm text-blue-600 cursor-pointer hover:text-blue-800 hover:underline underline-offset-2 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 group-open:rotate-90 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                    <span class="group-open:hidden">View Details</span>
+                    <span class="hidden group-open:inline">Hide Details</span>
+                </summary>
+                <div class="mt-3 pl-5 border-l-2 border-indigo-600">
+                    <ul class="list-disc pl-6 text-gray-600 mt-2 space-y-1">
+                    <li>Collects members’ skills during profile setup.</li>
+                    <li>Matches tasks to members with relevant skills.</li>
+                    <li>Supports fair distribution of work across the group.</li>
+                    <li>Tracks task progress and submission status.</li>
+                </ul>
+                </div>
+            </details>
+        </div>
+
+        <!-- How to get started -->
+        <div class="bg-white p-6 border-t border-gray-200 rounded-2xl shadow-md">
+            <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">   
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                How to get started?
+            </h2>
+            <details class="group mt-3">
+                <summary class="flex items-center text-sm text-blue-600 cursor-pointer hover:text-blue-800 hover:underline underline-offset-2 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 group-open:rotate-90 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                    <span class="group-open:hidden">View Details</span>
+                    <span class="hidden group-open:inline">Hide Details</span>
+                </summary>
+                <div class="mt-3 pl-5 border-l-2 border-indigo-600">
+                    <ol class="list-decimal pl-6 text-gray-600 mt-2 space-y-1">
+                    <li>Sign up for a free account.</li>
+                    <li>Set up your profile with your skills.</li>
+                    <li>Create or join a group.</li>
+                    <li>Start managing tasks using skill-based assignments.</li>
+                </ol>
+                </div>
+            </details>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

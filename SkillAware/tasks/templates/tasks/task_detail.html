@@ -1,0 +1,82 @@
+{% extends "core/base.html" %}
+
+{% block title %}{{ task.title }}{% endblock %}
+
+{% block content %}
+<div class="mx-auto px-6 py-10 space-y-10">
+
+    <!-- Task Header -->
+    <div class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-2xl shadow-xl p-8 text-white">
+        <h1 class="text-4xl font-extrabold tracking-tight">{{ task.title }}</h1>
+        <p class="mt-3 text-lg text-indigo-100">{{ task.description }}</p>
+        
+        <div class="mt-6 flex flex-wrap gap-6 text-sm">
+            <span class="flex items-center gap-2">
+                🗓️ <span>Created: {{ task.created_at|date:"M d, Y" }}</span>
+            </span>
+            <span class="flex items-center gap-2">
+                ⏰ <span>Deadline: {{ task.deadline|date:"M d, Y"|default:"N/A" }}</span>
+            </span>
+            <span class="flex items-center gap-2">
+                {% if task.is_completed %}
+                    ✅ <span class="text-green-200 font-semibold">Completed</span>
+                {% else %}
+                    🔄 <span class="text-yellow-200 font-semibold">In Progress</span>
+                {% endif %}
+            </span>
+        </div>
+    </div>
+
+    <!-- Required Skills -->
+    <div class="bg-white rounded-2xl p-8 shadow-lg border">
+        <h2 class="text-2xl font-bold text-gray-900 mb-5 flex items-center gap-2">
+            🛠️ Required Skills
+        </h2>
+        {% if task.required_skills.all %}
+            <div class="flex flex-wrap gap-3">
+                {% for skill in task.required_skills.all %}
+                    <span class="bg-gradient-to-r from-indigo-100 to-indigo-200 text-indigo-800 px-4 py-1.5 rounded-full text-sm font-medium shadow-sm">
+                        {{ skill }}
+                    </span>
+                {% empty %}
+                    <p class="text-gray-500">No skills specified.</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Assigned Users -->
+    <div class="bg-gray-50 rounded-2xl p-8 shadow-inner border">
+        <h2 class="text-2xl font-bold text-gray-900 mb-5 flex items-center gap-2">
+            👥 Assigned Users
+        </h2>
+        {% if assigned_memberships %}
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-5">
+                {% for membership in assigned_memberships %}
+                    <div class="px-4 py-2 bg-white border rounded-xl shadow hover:shadow-md hover:-translate-y-1 transition flex items-center justify-between">
+                        <div>
+                            <p class="font-semibold text-gray-800">{{ membership.user.user.get_full_name }}</p>
+                            <p class="text-sm text-gray-500">{{ membership.get_role_display }}</p>
+                        </div>
+                        <span class="inline-block w-10 h-10 leading-10 text-center rounded-full bg-indigo-100 flex items-center justify-center font-bold text-indigo-600">
+                            {{ membership.user.user.first_name|slice:":1" }}{{ membership.user.user.last_name|slice:":1" }}
+                        </span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-gray-500 italic">No users assigned yet.</p>
+        {% endif %}
+    </div>
+
+    {% if user.profile == task.group.created_by %}
+        <!-- Assign Task Button -->
+        <div class="text-center">
+            <a href="{% url 'tasks:assign_task' group_uuid=task.group.uuid task_slug=task.slug %}"
+            class="inline-block bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-medium px-8 py-3 rounded-xl shadow-lg hover:scale-105 hover:from-indigo-700 hover:to-purple-700 transform transition">
+                ➕ Assign Users
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

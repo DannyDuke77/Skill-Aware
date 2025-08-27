@@ -1,4 +1,3 @@
-from django.contrib import admin
 from django.urls import path
 
 from . import views
@@ -10,6 +9,6 @@ urlpatterns = [
     path('login/', views.login_view, name='login'),
     path('logout/', views.logout_view, name='logout'),
     path('profile/', views.profile_view, name='profile_view'),
-    path('add_user_skill/', views.new_user_skills, name='add_user_skills'),
-    path('remove_user_skill/<str:skill>/', views.remove_user_skill, name='remove_user_skill'),
+    path('add-user-skill/', views.new_user_skills, name='add_user_skills'),
+    path('remove-user-skill/<str:skill>/', views.remove_user_skill, name='remove_user_skill'),
 ]

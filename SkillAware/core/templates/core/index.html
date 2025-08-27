@@ -4,8 +4,84 @@
 
 {% block content %}
 
-    <h1>Home</h1>
+<div class="max-w-7xl mx-auto px-6 py-10">
+    
+    <!-- Hero Section -->
+  <section class="text-center py-16 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-3xl shadow-lg">
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">Skill-Aware Group Project Management</h1>
+    <p class="text-lg md:text-xl mb-6">Assign tasks based on skills, improve teamwork, and track progress effortlessly.</p>
+    <div class="flex justify-center gap-4">
+        <a href="{% url 'groups:create_group' %}" class="px-6 py-3 bg-white text-indigo-600 font-semibold rounded-2xl shadow hover:bg-gray-200">
+        Get Started
+        </a>
+        <a href="{% url 'core:faq' %}" class="px-6 py-3 bg-white text-indigo-600 font-semibold rounded-2xl shadow hover:bg-gray-200">
+        FAQ
+        </a>
+    </div>
+  </section>
 
-    <p>This is the home page.</p>
+  <!-- Features Section -->
+  <section class="py-16 px-6 md:px-20">
+    <h2 class="text-3xl font-bold text-center mb-10">Key Features</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols- gap-8 text-center">
+      <div class="p-6 bg-white rounded-2xl shadow hover:shadow-md">
+        <h3 class="text-xl font-semibold mb-2">Automated Skill Tagging</h3>
+        <p>Detect and organize student skills automatically from profiles and tasks.</p>
+      </div>
+      <div class="p-6 bg-white rounded-2xl shadow hover:shadow-md">
+        <h3 class="text-xl font-semibold mb-2">Smart Task Assignment</h3>
+        <p>Match each task with the most suitable student based on their skills.</p>
+      </div>
+      <div class="p-6 bg-white rounded-2xl shadow hover:shadow-md">
+        <h3 class="text-xl font-semibold mb-2">Project Tracking</h3>
+        <p>Monitor deadlines and progress with an easy-to-use dashboard.</p>
+      </div>
+      <div class="p-6 bg-white rounded-2xl shadow hover:shadow-md">
+        <h3 class="text-xl font-semibold mb-2">Collaboration Tools</h3>
+        <p>Keep teams connected and working together seamlessly.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="py-16 bg-gray-100 px-6 md:px-20">
+    <h2 class="text-3xl font-bold text-center mb-10">How It Works</h2>
+    <div class="grid md:grid-cols-4 gap-8 text-center">
+      <div class="p-6">
+        <span class="text-4xl font-bold text-indigo-600">1</span>
+        <p class="mt-4">Create a group</p>
+      </div>
+      <div class="p-6">
+        <span class="text-4xl font-bold text-indigo-600">2</span>
+        <p class="mt-4">Add members or invite them</p>
+      </div>
+      <div class="p-6">
+        <span class="text-4xl font-bold text-indigo-600">3</span>
+        <p class="mt-4">Assign tasks based on skills</p>
+      </div>
+      <div class="p-6">
+        <span class="text-4xl font-bold text-indigo-600">4</span>
+        <p class="mt-4">Track progress</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="py-16 px-6 md:px-20">
+    <h2 class="text-3xl font-bold text-center mb-10">Why Use This System?</h2>
+    <div class="grid md:grid-cols-3 gap-8 text-center">
+      <div class="p-6 bg-white rounded-2xl shadow hover:shadow-md">
+        <p>Effortlessly assign tasks based on student skills.</p>
+      </div>
+      <div class="p-6 bg-white rounded-2xl shadow hover:shadow-md">
+        <p>Monitor progress and deadlines easily.</p>
+      </div>
+      <div class="p-6 bg-white rounded-2xl shadow hover:shadow-md">
+        <p>Improve teamwork and collaboration within groups.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
 
 {% endblock %}
