@@ -1,5 +1,6 @@
 from django import forms
-from .models import Task, GroupMembership
+
+from .models import Task, GroupMembership, TaskSubmission
 
 from accounts.models import Skill
 
@@ -8,12 +9,25 @@ INPUT_CLASSES = "w-full px-4 py-2 rounded-lg border border-gray-300 focus:border
 class TaskCreateForm(forms.ModelForm):
     class Meta:
         model = Task
-        fields = ['title', 'description', 'required_skills', 'deadline']
+        fields = ['title', 'description', 'required_skills', 'deadline', 'is_completed']
         widgets = {
-            'title': forms.TextInput(attrs={'class': INPUT_CLASSES}),
-            'description': forms.Textarea(attrs={'class': INPUT_CLASSES}),
+            'title': forms.TextInput(attrs={
+                'placeholder': 'Task title',
+                'class': INPUT_CLASSES
+                }),
+            'description': forms.Textarea(attrs={
+                'placeholder': 'Describe your task in a few words. Max 2000 characters.',
+                'class': INPUT_CLASSES,
+                'rows': '8',
+                'cols': '40',
+                'style': 'resize: none',
+                'max': '2000',
+                }),
             'required_skills': forms.CheckboxSelectMultiple(attrs={'class': 'space-y-3'}),
             'deadline': forms.DateInput(attrs={'type': 'date', 'class': INPUT_CLASSES}),
+            'is_completed': forms.CheckboxInput(attrs={
+                'class': 'w-4 h-4',
+                }),
         }
 
 class AssignTaskForm(forms.ModelForm):
@@ -44,9 +58,41 @@ class AssignTaskForm(forms.ModelForm):
                 lambda obj: f"{obj.user.user.first_name} {obj.user.user.last_name} - {obj.role.capitalize().replace('_', ' ')}"
             )
 
-            
+class TaskSubmissionForm(forms.ModelForm):
+    class Meta:
+        model = TaskSubmission
+        fields = ['file', 'notes']
+        widgets = {
+            'file': forms.FileInput(attrs={
+                'class': INPUT_CLASSES
+                }),
+            'notes': forms.Textarea(attrs={
+                'class': INPUT_CLASSES, 
+                'rows': '4', 
+                'cols': '40', 
+                'style': 'resize: none'
+                }),
+        }
 
-            
+    def clean(self):
+        cleaned_data = super().clean()
+        file = cleaned_data.get("file")
+        notes = cleaned_data.get("notes")
+
+        if not file and not notes:
+            raise forms.ValidationError("You must provide either a file or a note.")
+
+        if file and file.size > 5 * 1024 * 1024:
+            self.add_error("file", "File size must be less than 5MB.")
+
+        return cleaned_data
 
 
-
+class SubmissionStatusForm(forms.ModelForm):
+    class Meta:
+        model = TaskSubmission
+        fields = ["approval_status"]
+        widgets = {
+            "approval_status": forms.Select(attrs={"class": INPUT_CLASSES}),
+        }
+    

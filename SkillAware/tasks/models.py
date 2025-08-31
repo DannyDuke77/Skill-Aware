@@ -1,4 +1,7 @@
 from django.db import models
+from django.core.exceptions import ValidationError
+import os
+from django.utils import timezone
 
 from django.utils.text import slugify
 import uuid, itertools
@@ -34,13 +37,21 @@ class Task(models.Model):
         return f"{self.title} ({self.group.name})"
 
     def recommend_users(self):
-        """Suggest group members who have required skills."""
+        """Suggest group members who have required skills.
+        If no required skills, return all group members instead.
+        """
         required = self.required_skills.all()
 
-        return Userprofile.objects.filter(
-            skills__in=required,
-            groupmembership__group=self.group   # ✅ match via GroupMembership
-        ).distinct()
+        if required.exists():
+            return Userprofile.objects.filter(
+                skills__in=required,
+                groupmembership__group=self.group
+            ).distinct()
+        else:
+            # Return all group members
+            return Userprofile.objects.filter(
+                groupmembership__group=self.group
+            ).distinct()
     
     def save(self, *args, **kwargs):
         if not self.slug:
@@ -58,3 +69,43 @@ class Task(models.Model):
             self.completed_at = now()
 
         super().save(*args, **kwargs)
+
+class TaskSubmission(models.Model):
+    APPROVAL_STATUS = [
+        ("pending", "Pending"),
+        ("approved", "Approved"),
+        ("rejected", "Rejected"),
+    ]
+    uuid = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
+    task = models.ForeignKey(Task, on_delete=models.CASCADE, related_name="submissions")
+    user = models.ForeignKey(Userprofile, on_delete=models.CASCADE, related_name="task_submissions")
+    file = models.FileField(upload_to="task_submissions/", null=True, blank=True)
+    notes = models.TextField(blank=True, null=True)
+    submitted_at = models.DateTimeField(auto_now_add=True)
+    approval_status = models.CharField(max_length=20, choices=APPROVAL_STATUS, default="pending")
+    approved_at = models.DateTimeField(null=True, blank=True)
+    rejected_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        unique_together = ("task", "user")
+
+    def __str__(self):
+        return f"{self.user} submission for {self.task}"
+    
+    @property
+    def filename(self):
+        return os.path.basename(self.file.name)
+    
+    def save(self, *args, **kwargs):
+        if self.approval_status == "approved" and not self.approved_at:
+            self.approved_at = timezone.now()
+            self.rejected_at = None
+        elif self.approval_status == "rejected" and not self.rejected_at:
+            self.rejected_at = timezone.now()
+            self.approved_at = None
+        elif self.approval_status == "pending":
+            self.approved_at = None
+            self.rejected_at = None
+
+        super().save(*args, **kwargs)
+    

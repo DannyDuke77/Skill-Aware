@@ -21,12 +21,14 @@
             <h2 class="text-lg font-semibold text-gray-700">
                 Select Group Members
             </h2>
-            <p class="text-sm text-gray-500 mb-4">The system has recommended the following users based on their skills and the skills required for this task</p>
+            <p class="text-sm text-gray-500 mb-4">The system automatically recommends users to assign to this task based on the required skills.</p>
             <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
                 {% for user in form.assigned_to %}
                     <label class="flex justify-between items-center p-4 bg-gray-50 hover:bg-gray-100 rounded-xl border shadow-sm transition">
                         <span>{{ user }}</span>
                     </label>
+                {% empty %}
+                    <p class="text-gray-500 italic col-span-3">No users in this group match the required skills. You can add more users to the group or <a href="{% url 'tasks:edit_task' group_uuid=task.group.uuid task_slug=task.slug %}" class="text-indigo-600 font-semibold hover:underline">edit</a> the required skills.</p>
                 {% endfor %}
             </div>
         </div>
