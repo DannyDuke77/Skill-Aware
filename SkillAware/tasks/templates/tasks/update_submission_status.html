@@ -1,0 +1,52 @@
+{% extends "core/base.html" %}
+{% block title %}Update Submission Status{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto bg-white shadow-2xl rounded-2xl mt-12 overflow-hidden">
+
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 px-6 py-4">
+        <h1 class="text-xl font-extrabold text-white">
+            Update Status for <span class="italic">{{ submission.filename }}</span>
+        </h1>
+    </div>
+
+    <!-- Body -->
+    <div class="p-6 space-y-6">
+
+        <!-- Non-field errors -->
+        {% if form.non_field_errors %}
+            <div class="bg-red-100 text-red-700 px-4 py-3 rounded-lg text-sm">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <!-- Form -->
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+            
+            <!-- Custom field rendering -->
+            {% for field in form %}
+                <div>
+                    <label for="{{ field.id_for_label }}" 
+                           class="block text-sm font-semibold text-gray-800 mb-1">
+                        {{ field.label }}
+                    </label>
+                    {{ field }}
+                    
+                    {% if field.errors %}
+                        <p class="text-red-500 text-sm mt-1">{{ field.errors.0 }}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <!-- Submit button -->
+            <button type="submit" 
+                class="w-full px-5 py-3 bg-indigo-600 text-white font-semibold rounded-xl shadow-md 
+                       hover:bg-indigo-700 hover:shadow-lg transition-all duration-200 ease-in-out">
+                ✅ Update Status
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

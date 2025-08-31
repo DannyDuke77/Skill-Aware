@@ -4,7 +4,7 @@
 {% block title %}Create Task{% endblock %}
 
 {% block content %}
-<div class=" mx-auto mt-10 bg-white p-6 rounded-xl shadow-md">
+<div class=" mx-auto mt-10 bg-white p-6">
   <h1 class="text-3xl font-bold mb-6">Create Task for {{ group.name }}</h1>
 
   <form method="post" class="space-y-6">
@@ -18,13 +18,22 @@
 
         {% if field.name == "required_skills" %}
           <!-- Special styling for checkboxes -->
-          <div class="mt-2 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
+          <div class="mt-2 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
             {% for checkbox in field %}
               <label class="flex items-center gap-1 border border-gray-300 rounded-lg px-4 py-2 mb-2">
                 {{ checkbox.tag }}
                 <span>{{ checkbox.choice_label }}</span>
               </label>
             {% endfor %}
+          </div>
+          {% elif field.name == "is_completed" %}
+          <div class="">
+            <div class="flex items-center space-x-2">
+              {{ field }}
+              <label for="{{ field.id_for_label }}" class="text-sm font-medium text-gray-700">
+                Mark as Completed
+              </label>
+            </div>
           </div>
         {% else %}
           <!-- Normal rendering for all other fields -->

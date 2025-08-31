@@ -1,9 +1,10 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 
-from .forms import TaskCreateForm, AssignTaskForm
+from .forms import TaskCreateForm, AssignTaskForm, TaskSubmissionForm, SubmissionStatusForm
 
-from .models import Task
+from .models import Task, TaskSubmission
 from groups.models import Group, GroupMembership
 from accounts.models import Userprofile
 
@@ -28,6 +29,20 @@ def create_task(request, group_uuid):
     return render(request, "tasks/create_task.html", {"form": form, "group": group})
 
 @login_required
+def edit_task(request, group_uuid, task_slug):
+    group = get_object_or_404(Group, uuid=group_uuid)
+    task = get_object_or_404(Task, slug=task_slug, group=group)
+
+    if request.method == "POST":
+        form = TaskCreateForm(request.POST, instance=task)
+        if form.is_valid():
+            form.save()
+            return redirect("groups:group_details", uuid=group_uuid)
+    else:
+        form = TaskCreateForm(instance=task)
+
+    return render(request, "tasks/create_task.html", {"form": form, "group": group})
+@login_required
 def assign_task(request, group_uuid, task_slug):
     group = get_object_or_404(Group, uuid=group_uuid)
     task = get_object_or_404(Task, slug=task_slug, group=group)
@@ -47,6 +62,8 @@ def assign_task(request, group_uuid, task_slug):
 def task_detail(request, group_uuid, task_slug):
     task = get_object_or_404(Task, slug=task_slug, group__uuid=group_uuid)
 
+    task_submissions = TaskSubmission.objects.filter(task=task)
+
     # Already assigned users
     assigned_memberships = task.assigned_to.select_related("user", "group")
 
@@ -59,6 +76,7 @@ def task_detail(request, group_uuid, task_slug):
         "task": task,
         "assigned_memberships": assigned_memberships,
         "recommended_users": recommended_users,
+        "task_submissions": task_submissions
     })
 
 @login_required
@@ -66,9 +84,68 @@ def my_tasks(request):
      # get the current user's group memberships
     memberships = GroupMembership.objects.filter(user=request.user.profile)
 
+    is_leader = GroupMembership.objects.filter(user=request.user.profile, role="group_leader").exists()
+
     # fetch tasks assigned to those memberships
     tasks = Task.objects.filter(assigned_to__in=memberships).distinct()
     
     return render(request, "tasks/my_tasks.html", {
-        "tasks": tasks
+        "tasks": tasks,
+        "is_leader": is_leader
     })
+
+@login_required
+def submit_task(request, group_uuid, task_slug):
+    task = get_object_or_404(Task, slug=task_slug, group__uuid=group_uuid)
+
+    # Prevent submissions if task is completed
+    if task.is_completed:
+        messages.error(request, "This task is already completed.")
+        return redirect("tasks:task_detail", group_uuid=group_uuid, task_slug=task_slug)
+
+    # Ensure only assigned users can submit
+    if not task.assigned_to.filter(user=request.user.profile).exists():
+        messages.error(request, "Oops! Only assigned users can make submissions.")
+        return redirect("tasks:task_detail", group_uuid=group_uuid, task_slug=task_slug)
+
+    try:
+        submission = TaskSubmission.objects.get(task=task, user=request.user.profile)
+    except TaskSubmission.DoesNotExist:
+        submission = None
+
+    if request.method == "POST":
+        form = TaskSubmissionForm(request.POST, request.FILES, instance=submission)
+        if form.is_valid():
+            submission = form.save(commit=False)
+            submission.task = task
+            submission.user = request.user.profile
+            submission.save()
+            messages.success(request, "Submission saved successfully.")
+            return redirect("tasks:task_detail", group_uuid=group_uuid, task_slug=task_slug)
+    else:
+        form = TaskSubmissionForm(instance=submission)
+
+    return render(request, "tasks/submit_task.html", {
+        "task": task,
+        "form": form,
+        "submission": submission,
+    })
+
+@login_required
+def update_submission_status(request, submission_uuid):
+    submission = get_object_or_404(TaskSubmission, uuid=submission_uuid)
+
+    if submission.task.group.created_by != request.user.profile:
+        messages.error(request, "You are not allowed to change this submission's status.")
+        return redirect("tasks:task_detail", group_uuid=submission.task.group.uuid, task_slug=submission.task.slug)
+
+    if request.method == "POST":
+        form = SubmissionStatusForm(request.POST, instance=submission)
+        if form.is_valid():
+            form.save()
+            messages.success(request, f"Submission status has been updated successfully to {submission.approval_status.upper()}.")
+            return redirect("tasks:task_detail", group_uuid=submission.task.group.uuid, task_slug=submission.task.slug)
+    else:
+        form = SubmissionStatusForm(instance=submission)
+
+    return render(request, "tasks/update_submission_status.html", {"form": form, "submission": submission})

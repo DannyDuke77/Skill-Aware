@@ -60,6 +60,17 @@
                         </a>
                     </li>
                 {% endif %}
+
+                {% if user.is_authenticated %}
+                <li class="relative hover:text-gray-300 cursor-pointer ">
+                    <a href="{% url 'accounts:profile_view' %}" class="hover:text-gray-300 flex items-center gap-2" title="{{ user.first_name }} {{ user.last_name }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                        </svg>
+                        Profile
+                    </a>
+                </li>
+                {% endif %}
                 
                 {% if not user.is_authenticated %}
                 <li>
@@ -88,17 +99,6 @@
                         </a>
                     </li>
                 {% endif %}
-                
-                {% if user.is_authenticated %}
-                <li class="relative hover:text-gray-300 cursor-pointer ">
-                    <a href="{% url 'accounts:profile_view' %}" class="hover:text-gray-300 flex items-center gap-2" title="{{ user.first_name }} {{ user.last_name }}">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                        </svg>
-                        Profile
-                    </a>
-                </li>
-                {% endif %}
             </ul>
             <!-- Mobile Menu Button -->
             <button id="menu-btn" class="md:hidden text-xl">
@@ -114,19 +114,17 @@
             <a href="{% url 'groups:groups_view' %}" class="block hover:text-gray-300">Discover</a>
             <a href="{% url 'groups:search_groups' %}" class="block hover:text-gray-300">Search</a>
             <a href="{% url 'admin:index' %}" class="block hover:text-gray-300">Admin</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'accounts:profile_view' %}" class="block hover:text-gray-300 flex items-center gap-2">
+                        Profile
+                </a>
+            {% endif %}
+
             {% if not user.is_authenticated %}
                 <a href="{% url 'accounts:login' %}" class="block hover:text-gray-300">Login</a>
                 <a href="{% url 'accounts:signup' %}" class="block hover:text-gray-300">Sign Up</a>
             {% else %}
                 <a href="{% url 'accounts:logout' %}" class="block hover:text-gray-300">Logout</a>
-            {% endif %}
-
-            {% if user.is_authenticated %}
-                    <a href="{% url 'accounts:profile_view' %}" class="hover:text-gray-300">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5 relative hover:text-gray-300 cursor-pointer transition duration-300 hover:scale-130">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                        </svg>
-                    </a>
             {% endif %}
         </div>
     </nav>
@@ -144,7 +142,7 @@
                         {% elif message.tags == 'warning' %}bg-yellow-200 text-yellow-900
                         {% else %}bg-gray-200 text-gray-800{% endif %}">
                     {{ message }}
-                    <span class="float-right cursor-pointer text-gray-600 hover:text-gray-800" onclick="this.parentElement.remove();">
+                    <span class="float-right cursor-pointer hover:scale-125 ease-in transition" onclick="this.parentElement.remove();">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                         </svg>
