@@ -132,7 +132,7 @@ def search_groups(request):
     if query:
         # First check if query matches a private group link
         private_match = Group.objects.filter(is_private=True, link=query).first()
-        my_groups = request.user.profile.groups.all()
+        my_groups = request.user.profile.groups.all().exclude(is_private=True)
 
         if private_match:
             groups = [private_match]
