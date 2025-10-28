@@ -2,8 +2,7 @@ from django.db import models
 import uuid
 import secrets
 
-from django.utils.text import slugify
-import itertools
+from django.utils import timezone
 
 from accounts.models import Userprofile
 
@@ -61,3 +60,30 @@ class GroupMembership(models.Model):
     def __str__(self):
         return f"{self.user} in {self.group} as {self.role}"
     
+class DiscussionThread(models.Model):
+    uuid = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
+    group = models.ForeignKey('groups.Group', on_delete=models.CASCADE, related_name='threads')
+    user = models.ForeignKey('accounts.Userprofile', on_delete=models.CASCADE)  # your profile model
+    title = models.CharField(max_length=255)
+    content = models.TextField()
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"{self.title} - {self.group.name}"
+
+
+class DiscussionReply(models.Model):
+    uuid = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
+    thread = models.ForeignKey(DiscussionThread, on_delete=models.CASCADE, related_name='replies')
+    user = models.ForeignKey('accounts.Userprofile', on_delete=models.CASCADE)
+    content = models.TextField()
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        ordering = ['created_at']
+
+    def __str__(self):
+        return f"Reply by {self.user} on {self.thread.title}"

@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Task, GroupMembership, TaskSubmission
+from .models import Task, GroupMembership, TaskSubmission, TaskComment
 
 from accounts.models import Skill
 
@@ -49,11 +49,11 @@ class AssignTaskForm(forms.ModelForm):
             if task:
                 # Only keep group members that are recommended by task
                 recommended_users = task.recommend_users()
-                qs = qs.filter(user__in=recommended_users)  # ✅ FIXED
+                qs = qs.filter(user__in=recommended_users)
 
             self.fields['assigned_to'].queryset = qs
 
-            # ✅ Make labels show the user’s first name (or full name)
+            # Make labels show the user’s first name (or full name)
             self.fields['assigned_to'].label_from_instance = (
                 lambda obj: f"{obj.user.user.first_name} {obj.user.user.last_name} - {obj.role.capitalize().replace('_', ' ')}"
             )
@@ -96,3 +96,11 @@ class SubmissionStatusForm(forms.ModelForm):
             "approval_status": forms.Select(attrs={"class": INPUT_CLASSES}),
         }
     
+
+class TaskCommentForm(forms.ModelForm):
+    class Meta:
+        model = TaskComment
+        fields = ['content']
+        widgets = {
+            'content': forms.Textarea(attrs={'rows': 3, 'placeholder': 'Write a comment... Max 500 characters', 'class': INPUT_CLASSES, 'max': '500', 'style': 'resize: none'}),
+        }

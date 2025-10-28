@@ -8,7 +8,7 @@
   </head>
   <body>
     <!-- Navbar -->
-    <nav class="bg-indigo-700 py-2 text-white shadow fixed top-0 w-full z-50">
+    <nav class="bg-indigo-700 py-1 text-white shadow fixed top-0 w-full z-50">
         <div class="container mx-auto flex justify-between items-center py-4 px-6">
             <a href="/" class="text-2xl font-bold">SkillAware</a>
             <ul class="hidden md:flex space-x-6 items-center">
@@ -111,15 +111,15 @@
             </button>
         </div>
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden fixed top-19 right-0 w-1/2 bg-indigo-700 px-6 py-4 text-white shadow-2xl divide-y divide-indigo-500 border-t border-indigo-500">
-            <a href="/" class="py-4 hover:text-gray-300 flex items-center gap-2">
+        <div id="mobile-menu" class="hidden md:hidden fixed top-16 right-0 w-1/2 bg-indigo-700 px-4 py-4 text-white shadow-2xl divide-y divide-indigo-500">
+            <a href="/" class="py-3 hover:text-gray-300 flex items-center gap-2">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
                 </svg>
             Home
             </a>
 
-            <a href="{% url 'tasks:my_tasks' %}" class="py-4 hover:text-gray-300 flex items-center gap-2">
+            <a href="{% url 'tasks:my_tasks' %}" class="py-3 hover:text-gray-300 flex items-center gap-2">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" id="Task-Alt--Streamline-Rounded-Material" height="24" width="24" class="size-5" stroke-width="2.0" stroke="currentColor">
                     <desc>
                         Task Alt Streamline Icon: https://streamlinehq.com
@@ -129,7 +129,7 @@
             My Tasks
             </a>
 
-            <a href="{% url 'groups:groups_view' %}" class="py-4 hover:text-gray-300 flex items-center gap-2">
+            <a href="{% url 'groups:groups_view' %}" class="py-3 hover:text-gray-300 flex items-center gap-2">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" id="Track-Changes--Streamline-Rounded-Material" height="24" width="24">
                     <desc>
                         Track Changes Streamline Icon: https://streamlinehq.com
@@ -139,14 +139,14 @@
             Explore
             </a>
 
-            <a href="{% url 'groups:search_groups' %}" class="py-4 hover:text-gray-300 flex items-center gap-2">
+            <a href="{% url 'groups:search_groups' %}" class="py-3 hover:text-gray-300 flex items-center gap-2">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                 </svg>
             Search
             </a>
             {% if user.is_superuser %}
-                    <a href="{% url 'admin:index' %}" class="py-4 hover:text-gray-300 flex items-center gap-2" target="_blank">
+                    <a href="{% url 'admin:index' %}" class="py-3 hover:text-gray-300 flex items-center gap-2" target="_blank">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" id="Admin-Panel-Settings--Streamline-Rounded-Material" height="24" width="24">
                             <desc>
                                 Admin Panel Settings Streamline Icon: https://streamlinehq.com
@@ -157,7 +157,7 @@
                     </a>
             {% endif %}
             {% if user.is_authenticated %}
-                <a href="{% url 'accounts:profile_view' %}" class="py-4 hover:text-gray-300 flex items-center gap-2" title="{{ user.first_name }} {{ user.last_name }}">
+                <a href="{% url 'accounts:profile_view' %}" class="py-3 hover:text-gray-300 flex items-center gap-2" title="{{ user.first_name }} {{ user.last_name }}">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                     </svg>
@@ -166,20 +166,20 @@
             {% endif %}
 
             {% if not user.is_authenticated %}
-                <a href="{% url 'accounts:login' %}" class="py-4 block hover:text-gray-300 flex items-center gap-2">
+                <a href="{% url 'accounts:login' %}" class="py-3 block hover:text-gray-300 flex items-center gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75" />
                     </svg>
                 Login
                 </a>
-                <a href="{% url 'accounts:signup' %}" class="py-4 block hover:text-gray-300 flex items-center gap-2">
+                <a href="{% url 'accounts:signup' %}" class="py-3 block hover:text-gray-300 flex items-center gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z" />
                     </svg>
                 Sign Up
                 </a>
             {% else %}
-                <a href="{% url 'accounts:logout' %}" class="py-4 block hover:text-gray-300 flex items-center gap-2">
+                <a href="{% url 'accounts:logout' %}" class="py-3 block hover:text-gray-300 flex items-center gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15m-3 0-3-3m0 0 3-3m-3 3H15" />
                     </svg>
@@ -190,7 +190,7 @@
     </nav>
     
     <!-- Main Content -->
-    <main class="max-w-6xl mx-auto p-6 bg-white rounded-2xl shadow-md mt-20 min-h-screen">
+    <main class="max-w-6xl mx-auto p-6 bg-white rounded-2xl mt-20 min-h-screen">
         {% if messages %}
             <div class="max-w-6xl mx-auto space-y-2 mb-6">
                 {% for message in messages %}

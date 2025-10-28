@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 
-from .forms import TaskCreateForm, AssignTaskForm, TaskSubmissionForm, SubmissionStatusForm
+from .forms import TaskCreateForm, AssignTaskForm, TaskSubmissionForm, SubmissionStatusForm, TaskCommentForm
 
 from .models import Task, TaskSubmission
 from groups.models import Group, GroupMembership
@@ -72,11 +72,27 @@ def task_detail(request, group_uuid, task_slug):
         id__in=assigned_memberships.values_list("user_id", flat=True)
     )
 
+    comments = task.comments.all()
+    if request.method == "POST":
+        comment_form = TaskCommentForm(request.POST)
+        if comment_form.is_valid():
+            comment_form = comment_form.save(commit=False)
+            comment_form.task = task
+            comment_form.user = request.user
+            comment_form.save()
+
+            messages.success(request, "Comment added successfully.")
+            return redirect('tasks:task_detail', group_uuid=group_uuid, task_slug=task_slug)
+    else:
+        comment_form = TaskCommentForm()
+
     return render(request, "tasks/task_detail.html", {
         "task": task,
         "assigned_memberships": assigned_memberships,
         "recommended_users": recommended_users,
-        "task_submissions": task_submissions
+        "task_submissions": task_submissions,
+        "comments": comments,
+        "comment_form": comment_form,
     })
 
 @login_required

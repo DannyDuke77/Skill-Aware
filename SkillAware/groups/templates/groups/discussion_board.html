@@ -1,0 +1,37 @@
+{% extends "core/base.html" %}
+{% block title %}{{ group.name }} Discussions{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto py-10 space-y-8">
+    <div class="flex items-center justify-between">
+        <h1 class="text-3xl font-bold text-gray-900">Discussion Board</h1>
+        <a href="{% url 'groups:group_details' group.uuid %}" class="text-indigo-600 hover:underline text-sm">← Back to Group</a>
+    </div>
+
+    <!-- Create New Thread -->
+    <div class="bg-white rounded-2xl p-6 shadow-md border">
+        <h2 class="text-xl font-semibold mb-3">Start a Discussion</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="mt-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-medium">Post</button>
+        </form>
+    </div>
+
+    <!-- Thread List -->
+    <div class="space-y-4">
+        {% for thread in threads %}
+            <a href="{% url 'groups:thread_detail' group.uuid thread.uuid %}" 
+               class="block bg-gray-50 hover:bg-gray-100 p-5 rounded-xl border shadow-sm transition">
+                <h3 class="font-semibold text-lg text-gray-800">{{ thread.title }}</h3>
+                <p class="text-sm text-gray-600 mt-1 truncate">{{ thread.content }}</p>
+                <p class="text-xs text-gray-400 mt-1">
+                    by {{ thread.user.user.username }} • {{ thread.created_at }}
+                </p>
+            </a>
+        {% empty %}
+            <p class="text-gray-500 italic">No discussions yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

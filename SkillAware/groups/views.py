@@ -8,9 +8,9 @@ from django.contrib import messages
 
 from accounts.models import Userprofile
 
-from .models import Group, GroupMembership
+from .models import Group, GroupMembership, DiscussionThread
 
-from .forms import GroupForm
+from .forms import GroupForm, DiscussionThreadForm, DiscussionReplyForm
 
 # Create your views here.
 def groups_view(request):
@@ -162,3 +162,48 @@ def regenerate_link(request, uuid):
         group.regenerate_link()
 
     return redirect("groups:group_details", uuid=group.uuid)
+
+def discussion_board(request, group_uuid):
+    group = get_object_or_404(Group, uuid=group_uuid)
+    threads = group.threads.all()
+
+    if request.method == 'POST':
+        form = DiscussionThreadForm(request.POST)
+        if form.is_valid():
+            thread = form.save(commit=False)
+            thread.group = group
+            thread.user = request.user.profile
+            thread.save()
+            return redirect('groups:discussion_board', group_uuid=group.uuid)
+    else:
+        form = DiscussionThreadForm()
+
+    return render(request, 'groups/discussion_board.html', {
+        'group': group,
+        'threads': threads,
+        'form': form,
+    })
+
+
+def thread_detail(request, group_uuid, thread_uuid):
+    group = get_object_or_404(Group, uuid=group_uuid)
+    thread = get_object_or_404(DiscussionThread, uuid=thread_uuid, group=group)
+    replies = thread.replies.all()
+
+    if request.method == 'POST':
+        form = DiscussionReplyForm(request.POST)
+        if form.is_valid():
+            reply = form.save(commit=False)
+            reply.thread = thread
+            reply.user = request.user.profile
+            reply.save()
+            return redirect('groups:thread_detail', group_uuid=group.uuid, thread_uuid=thread.uuid)
+    else:
+        form = DiscussionReplyForm()
+
+    return render(request, 'groups/thread_detail.html', {
+        'group': group,
+        'thread': thread,
+        'replies': replies,
+        'form': form,
+    })
