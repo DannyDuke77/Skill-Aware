@@ -2,9 +2,9 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 
-from .forms import TaskCreateForm, AssignTaskForm, TaskSubmissionForm, SubmissionStatusForm, TaskCommentForm
+from .forms import TaskCreateForm, AssignTaskForm, TaskSubmissionForm, SubmissionStatusForm, TaskCommentForm, DeliverableForm
 
-from .models import Task, TaskSubmission
+from .models import Task, TaskSubmission, Deliverable
 from groups.models import Group, GroupMembership
 from accounts.models import Userprofile
 
@@ -61,30 +61,51 @@ def assign_task(request, group_uuid, task_slug):
 @login_required
 def task_detail(request, group_uuid, task_slug):
     task = get_object_or_404(Task, slug=task_slug, group__uuid=group_uuid)
-
     task_submissions = TaskSubmission.objects.filter(task=task)
-
-    # Already assigned users
     assigned_memberships = task.assigned_to.select_related("user", "group")
-
-    # Recommended (based on required skills) but not assigned yet
     recommended_users = task.recommend_users().exclude(
         id__in=assigned_memberships.values_list("user_id", flat=True)
     )
-
     comments = task.comments.all()
-    if request.method == "POST":
-        comment_form = TaskCommentForm(request.POST)
-        if comment_form.is_valid():
-            comment_form = comment_form.save(commit=False)
-            comment_form.task = task
-            comment_form.user = request.user
-            comment_form.save()
+    deliverables = task.deliverables.all()
 
-            messages.success(request, "Comment added successfully.")
+    is_leader = task.group.created_by == request.user.profile
+    is_assigned = assigned_memberships.filter(user=request.user.profile).exists()
+
+    comment_form = TaskCommentForm()
+    deliverable_form = DeliverableForm()
+
+    if request.method == "POST":
+        # Add Deliverable
+        if 'add_deliverable' in request.POST:
+            deliverable_form = DeliverableForm(request.POST)
+            if deliverable_form.is_valid():
+                deliverable = deliverable_form.save(commit=False)
+                deliverable.task = task
+                deliverable.save()
+                messages.success(request, "Deliverable added successfully.")
+                return redirect('tasks:task_detail', group_uuid=group_uuid, task_slug=task_slug)
+
+        # Toggle Deliverable Done
+        elif 'toggle_done' in request.POST:
+            deliverable_id = request.POST.get('deliverable_id')
+            deliverable = get_object_or_404(Deliverable, id=deliverable_id, task=task)
+            deliverable.is_done = not deliverable.is_done
+            deliverable.completed_by = request.user.profile if deliverable.is_done else None
+            deliverable.save()
+            messages.success(request, f"Deliverable marked as {'done' if deliverable.is_done else 'not done'}.")
             return redirect('tasks:task_detail', group_uuid=group_uuid, task_slug=task_slug)
-    else:
-        comment_form = TaskCommentForm()
+
+        # Add Comment
+        elif 'add_comment' in request.POST:
+            comment_form = TaskCommentForm(request.POST)
+            if comment_form.is_valid():
+                comment = comment_form.save(commit=False)
+                comment.task = task
+                comment.user = request.user.profile
+                comment.save()
+                messages.success(request, "Comment added successfully.")
+                return redirect('tasks:task_detail', group_uuid=group_uuid, task_slug=task_slug)
 
     return render(request, "tasks/task_detail.html", {
         "task": task,
@@ -93,7 +114,12 @@ def task_detail(request, group_uuid, task_slug):
         "task_submissions": task_submissions,
         "comments": comments,
         "comment_form": comment_form,
+        "deliverables": deliverables,
+        "is_leader": is_leader,
+        "is_assigned": is_assigned,
+        "deliverable_form": deliverable_form,
     })
+
 
 @login_required
 def my_tasks(request):

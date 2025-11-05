@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Task, GroupMembership, TaskSubmission, TaskComment
+from .models import Task, GroupMembership, TaskSubmission, TaskComment, Deliverable
 
 from accounts.models import Skill
 
@@ -103,4 +103,20 @@ class TaskCommentForm(forms.ModelForm):
         fields = ['content']
         widgets = {
             'content': forms.Textarea(attrs={'rows': 3, 'placeholder': 'Write a comment... Max 500 characters', 'class': INPUT_CLASSES, 'max': '500', 'style': 'resize: none'}),
+        }
+
+class DeliverableForm(forms.ModelForm):
+    class Meta:
+        model = Deliverable
+        fields = ['title', 'description']
+        widgets = {
+            'title': forms.TextInput(attrs={
+                'class': INPUT_CLASSES,
+                'placeholder': 'Enter deliverable title...'
+            }),
+            'description': forms.Textarea(attrs={
+                'rows': 2,
+                'class': INPUT_CLASSES,
+                'placeholder': 'Optional description...'
+            }),
         }

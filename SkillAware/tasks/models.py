@@ -71,6 +71,15 @@ class Task(models.Model):
 
         super().save(*args, **kwargs)
 
+    @property
+    def progress(self):
+        deliverables = self.deliverables.all()
+        total = deliverables.count()
+        if total == 0:
+            return 0
+        completed = deliverables.filter(is_done=True).count()
+        return round((completed / total) * 100)
+
 class TaskSubmission(models.Model):
     APPROVAL_STATUS = [
         ("pending", "Pending"),
@@ -122,3 +131,15 @@ class TaskComment(models.Model):
 
     def __str__(self):
         return f"Comment by {self.user} on {self.task}"
+    
+class Deliverable(models.Model):
+    task = models.ForeignKey('tasks.Task', on_delete=models.CASCADE, related_name='deliverables')
+    title = models.CharField(max_length=255)
+    description = models.TextField(blank=True)
+    is_done = models.BooleanField(default=False)
+    completed_by = models.ForeignKey(Userprofile, on_delete=models.SET_NULL, null=True, blank=True)
+    completed_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.title} ({'Done' if self.is_done else 'Pending'})"
