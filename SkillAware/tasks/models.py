@@ -136,10 +136,16 @@ class Deliverable(models.Model):
     task = models.ForeignKey('tasks.Task', on_delete=models.CASCADE, related_name='deliverables')
     title = models.CharField(max_length=255)
     description = models.TextField(blank=True)
+    assigned_to = models.ForeignKey(
+        GroupMembership, 
+        on_delete=models.SET_NULL, 
+        null=True, blank=True, 
+        related_name='deliverables'
+    )
     is_done = models.BooleanField(default=False)
-    completed_by = models.ForeignKey(Userprofile, on_delete=models.SET_NULL, null=True, blank=True)
+    deadline = models.DateField(null=True, blank=True)
     completed_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.title} ({'Done' if self.is_done else 'Pending'})"
+        return f"{self.title} - ({'Done' if self.is_done else 'Pending'})"

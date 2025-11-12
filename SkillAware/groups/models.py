@@ -63,7 +63,7 @@ class GroupMembership(models.Model):
 class DiscussionThread(models.Model):
     uuid = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
     group = models.ForeignKey('groups.Group', on_delete=models.CASCADE, related_name='threads')
-    user = models.ForeignKey('accounts.Userprofile', on_delete=models.CASCADE)  # your profile model
+    user = models.ForeignKey('accounts.Userprofile', on_delete=models.CASCADE)
     title = models.CharField(max_length=255)
     content = models.TextField()
     created_at = models.DateTimeField(default=timezone.now)

@@ -3,335 +3,554 @@
 {% block title %}{{ task.title }}{% endblock %}
 
 {% block content %}
-<div class="mx-auto py-8 space-y-12 max-w-7xl">
+<div class="mx-auto py-8 space-y-8 max-w-7xl">
 
-    <!-- Task Header -->
-    <div id="task-header" class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-3xl shadow-2xl p-10 text-white relative overflow-hidden scroll-mt-24">
-        <div class="w-full">
-            <div class="flex flex-col md:flex-row gap-6 items-center justify-between">
-                <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight drop-shadow-sm">{{ task.title }}</h1>
-            </div>
-            <div class="">
-                <p class="mt-3 md:text-lg text-indigo-100 leading-relaxed">{{ task.description }}</p>
-            </div>
-        </div>
-
-        <!-- Metadata -->
-        <div class="mt-8 flex flex-wrap gap-6 text-sm font-medium">
-            <span class="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-lg">
-                <!-- Calendar Icon -->
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 9h18M4.5 5.25h15A2.25 2.25 0 0121.75 7.5v11.25A2.25 2.25 0 0119.5 21H4.5A2.25 2.25 0 012.25 18.75V7.5A2.25 2.25 0 014.5 5.25z"/>
-                </svg>
-                <span>Created: {{ task.created_at|date:"M d, Y" }}</span>
-            </span>
-
-            <span class="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-lg">
-                <!-- Clock Icon -->
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2M12 22a10 10 0 100-20 10 10 0 000 20z"/>
-                </svg>
-                <span>Deadline: {{ task.deadline|date:"M d, Y"|default:"N/A" }}</span>
-            </span>
-
-            <span class="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-lg">
-                <!-- Status Icon -->
-                {% if task.is_completed %}
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
-                    </svg>
-                    <span class="font-semibold text-green-200">Completed</span>
-                {% else %}
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m3.621-3.379a9 9 0 11-17.243 3.758 9 9 0 0117.243-3.758z"/>
-                    </svg>
-                    <span class="font-semibold text-yellow-200">In Progress</span>
-                {% endif %}
-            </span>
-            {% if task.group.created_by == user.profile %}
-                <a href="{% url 'tasks:edit_task' group_uuid=task.group.uuid task_slug=task.slug %}" 
-                class="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-lg text-white rounded-lg hover:bg-indigo-700 shadow-sm transition">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
-                    </svg>
-                    Edit Task
-                </a>
-            {% endif %}
-        </div>
-    </div>
-    
-
-    <!-- Required Skills -->
-    <div id="required-skills" class="bg-white rounded-2xl p-8 shadow-lg border scroll-mt-24">
-        <h2 class="text-xl font-bold text-gray-900 mb-5 flex items-center gap-2">
-            <!-- Wrench Icon -->
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" id="Workspace-Premium--Streamline-Rounded-Material" height="24" width="24">
-                <desc>
-                    Workspace Premium Streamline Icon: https://streamlinehq.com
-                </desc>
-                <path fill="#000000" d="m12 11.925 -1.9 1.425c-0.08335 0.05 -0.1625 0.05 -0.2375 0 -0.075 -0.05 -0.09585 -0.11665 -0.0625 -0.2l0.725 -2.325 -1.95 -1.525c-0.08335 -0.05 -0.10415 -0.11665 -0.0625 -0.2 0.04165 -0.08335 0.10415 -0.125 0.1875 -0.125h2.35l0.775 -2.4c0.03335 -0.08335 0.09165 -0.125 0.175 -0.125s0.14165 0.04165 0.175 0.125l0.75 2.4h2.375c0.08335 0 0.14585 0.04165 0.1875 0.125 0.04165 0.08335 0.02085 0.15 -0.0625 0.2l-1.95 1.525 0.7 2.325c0.03335 0.08335 0.01665 0.15 -0.05 0.2 -0.06665 0.05 -0.14165 0.05 -0.225 0L12 11.925Zm0 9.1 -4.9 1.65c-0.23335 0.08335 -0.45835 0.04585 -0.675 -0.1125 -0.21665 -0.15835 -0.325 -0.3625 -0.325 -0.6125V15.4c-0.75 -0.78335 -1.2875 -1.64165 -1.6125 -2.575C4.1625 11.89165 4 10.95 4 10c0 -2.26665 0.766665 -4.16665 2.3 -5.7C7.83335 2.766665 9.73335 2 12 2c2.26665 0 4.16665 0.766665 5.7 2.3C19.23335 5.83335 20 7.73335 20 10c0 0.95 -0.1625 1.89165 -0.4875 2.825 -0.325 0.93335 -0.8625 1.79165 -1.6125 2.575v6.55c0 0.25 -0.10835 0.45415 -0.325 0.6125 -0.21665 0.15835 -0.44165 0.19585 -0.675 0.1125l-4.9 -1.65ZM12 16.5c1.81665 0 3.35415 -0.62915 4.6125 -1.8875C17.87085 13.35415 18.5 11.81665 18.5 10c0 -1.81665 -0.62915 -3.35415 -1.8875 -4.6125C15.35415 4.129165 13.81665 3.5 12 3.5c-1.81665 0 -3.35415 0.629165 -4.6125 1.8875C6.12915 6.64585 5.5 8.18335 5.5 10c0 1.81665 0.62915 3.35415 1.8875 4.6125C8.64585 15.87085 10.18335 16.5 12 16.5Zm-4.4 4.4 4.4 -1.375 4.4 1.375v-4.275c-0.66665 0.48335 -1.38335 0.83335 -2.15 1.05 -0.76665 0.21665 -1.51665 0.325 -2.25 0.325s-1.48335 -0.10835 -2.25 -0.325 -1.48335 -0.56665 -2.15 -1.05v4.275Z" stroke-width="0.5"></path>
-            </svg>
-            Required Skills ({{ task.required_skills.count }})
-        </h2>
-
-            <div class="flex flex-wrap gap-3">
-                {% for skill in task.required_skills.all %}
-                    <span class="bg-gradient-to-r from-indigo-100 to-indigo-200 text-indigo-800 px-4 py-1.5 rounded-full text-sm font-medium shadow-sm hover:scale-105 transition">
-                        {{ skill }}
-                    </span>
-                {% empty %}
-                    <p class="text-gray-500">No skills specified.</p>
-                {% endfor %}
-            </div>
-    </div>
-    bur
-    <!-- Assigned Users -->
-    <div id="assigned-users" class="bg-gray-50 rounded-2xl p-8 shadow-inner border scroll-mt-24">
-        <div class="flex items-center justify-between mb-5">
-            <h2 class="text-xl font-bold text-gray-900 flex items-center gap-2">
-                <!-- Users Icon -->
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
-                </svg>
-                Assigned Users ({{ assigned_memberships.count | default:"0" }})
-            </h2>
-            {% if task.group.created_by == user.profile %}
-                <a href="{% url 'tasks:assign_task' group_uuid=task.group.uuid task_slug=task.slug %}"
-                   class="flex items-center gap-1 text-indigo-600 hover:text-indigo-700 text-sm font-medium rounded-lg hover:underline transition">
-                    <!-- Plus Icon -->
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
-                    </svg>
-                    Assign Users
-                </a>
-            {% endif %}
-        </div>
-        {% if assigned_memberships %}
-            <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                {% for membership in assigned_memberships %}
-                    <div class="p-4 bg-white border rounded-xl shadow hover:shadow-md hover:-translate-y-1 transition flex items-center justify-between">
-                        <div>
-                            <p class="font-semibold text-gray-800">{{ membership.user.user.get_full_name }}</p>
-                            <p class="text-sm text-gray-500">{{ membership.get_role_display }}</p>
-                        </div>
-                        <span class="inline-flex w-10 h-10 rounded-full bg-indigo-100 items-center justify-center font-bold text-indigo-600">
-                            {{ membership.user.user.first_name|slice:":1" }}{{ membership.user.user.last_name|slice:":1" }}
+    <!-- Task Header - Enhanced with better gradient and layout -->
+    <div id="task-header" class="bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 rounded-3xl shadow-2xl p-8 text-white relative overflow-hidden scroll-mt-24">
+        <!-- Background pattern -->
+        <div class="absolute inset-0 bg-black/10"></div>
+        <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-16 translate-x-16"></div>
+        <div class="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full translate-y-12 -translate-x-12"></div>
+        
+        <div class="relative z-10">
+            <div class="flex flex-col lg:flex-row gap-6 items-start justify-between">
+                <div class="flex-1">
+                    <div class="flex items-center gap-3 mb-3">
+                        {% if task.is_completed %}
+                        <span class="inline-flex items-center gap-1.5 bg-green-500/20 px-3 py-1 rounded-full text-sm font-medium border border-green-400/30">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                            </svg>
+                            Completed
                         </span>
+                        {% else %}
+                        <span class="inline-flex items-center gap-1.5 bg-yellow-500/20 px-3 py-1 rounded-full text-sm font-medium border border-yellow-400/30">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                            </svg>
+                            In Progress
+                        </span>
+                        {% endif %}
+                        <span class="text-indigo-100 text-sm">{{ task.group.name }}</span>
                     </div>
-                {% endfor %}
+                    
+                    <h1 class="text-3xl lg:text-4xl font-bold tracking-tight mb-4 drop-shadow-sm">{{ task.title }}</h1>
+                    <p class="text-lg text-indigo-100 leading-relaxed drop-shadow-sm">{{ task.description }}</p>
+                </div>
+                
+                {% if task.group.created_by == user.profile %}
+                <div class="flex gap-2">
+                    <a href="{% url 'tasks:edit_task' group_uuid=task.group.uuid task_slug=task.slug %}" 
+                       class="inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 backdrop-blur-sm px-4 py-2.5 rounded-xl text-white font-medium transition-all duration-200 border border-white/20 hover:border-white/30 hover:scale-105">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
+                        </svg>
+                        Edit Task
+                    </a>
+                </div>
+                {% endif %}
             </div>
-        {% else %}
-            <p class="text-gray-500 italic">No users assigned yet.</p>
-        {% endif %}
-    </div>
 
-    <!-- Task Submissions (Leader only and assigned users) -->
-    {% if task.group.created_by == user.profile or is_assigned  %}
-        <div id="submissions" class="bg-white rounded-2xl p-8 shadow-lg border scroll-mt-24">
-            <h2 class="text-xl font-bold text-gray-900 mb-5 flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m9 13.5 3 3m0 0 3-3m-3 3v-6m1.06-4.19-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z" />
-                    </svg>
-                    Task Submissions ({{ task.submissions.count }})
-                </div>
-                <a href="{% url 'tasks:submit_task' group_uuid=task.group.uuid task_slug=task.slug %}" 
-                    class="inline-block text-indigo-600 hover:text-indigo-700 text-sm font-medium rounded-lg hover:underline transition">
-                    Submissions Page
-                </a>
-            </h2>
-            {% for submission in task.submissions.all %}
-                <div class="p-5 bg-gray-50 border rounded-xl shadow-sm hover:shadow-md transition mb-5">
-                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                        <div>
-                            <p class="text-sm font-semibold text-gray-800">
-                                Submitted by: {{ submission.user.user.get_full_name|default:submission.user.user.username }}
-                            </p>
-
-                            {% if submission.file %}
-                                <a href="{{ submission.file.url }}" download class="block mt-2 text-indigo-600 font-medium hover:underline">
-                                    Download {{ submission.filename }}
-                                </a>
-                            {% else %}
-                                <p class="mt-2 text-sm text-gray-500 italic">No file uploaded</p>
-                            {% endif %}
-
-                            <p class="text-xs text-gray-500 mt-1">
-                                Submitted on {{ submission.submitted_at|date:"M d, Y H:i" }}
-                            </p>
-                        </div>
-
-                        <div class="mt-4 sm:mt-0 flex items-center gap-3">
-                            <span class="inline-block px-3 py-1 text-xs font-bold rounded-full tracking-wide
-                                {% if submission.approval_status == 'approved' %}
-                                    bg-green-100 text-green-700
-                                {% elif submission.approval_status == 'pending' %}
-                                    bg-yellow-100 text-yellow-700
-                                {% else %}
-                                    bg-red-100 text-red-700
-                                {% endif %}">
-                                {{ submission.approval_status|title }}
-                            </span>
-
-                            <a href="{% url 'tasks:update_submission_status' submission.uuid %}"
-                            class="text-sm px-4 py-1.5 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 shadow-sm transition">
-                                Change Status
-                            </a>
-                        </div>
+            <!-- Enhanced Metadata -->
+            <div class="mt-8 flex flex-wrap gap-4">
+                <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm px-4 py-3 rounded-xl border border-white/20">
+                    <div class="p-2 bg-white/10 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-sm text-indigo-200">Created</p>
+                        <p class="font-semibold">{{ task.created_at|date:"M d, Y" }}</p>
                     </div>
                 </div>
-            {% empty %}
-                <p class="text-gray-500 italic">No submissions yet.</p>
-            {% endfor %}
-        </div>
-    {% endif %}
 
-    <!-- In-Task Comments -->
-    <div id="comments" class="bg-white rounded-2xl p-8 shadow-lg border scroll-mt-24">
-        <h2 class="text-xl font-bold text-gray-900 mb-5 flex items-center gap-2">
-            <!-- Chat Icon -->
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z" />
-            </svg>
-            Task Comments ({{ comments.count }})
-        </h2>
-
-        <!-- Comments List -->
-        <div class="space-y-4 mb-6 max-h-96 overflow-x-auto">
-            {% for comment in comments %}
-                <div class="p-4 bg-gray-50 border border-gray-200 rounded-xl shadow-sm hover:shadow transition">
-                    <div class="flex items-start justify-between">
-                        <div>
-                            <p class="text-sm text-gray-800 leading-relaxed">{{ comment.content }}</p>
-                            <p class="mt-1 text-xs text-gray-500">
-                                -- <strong>{{ comment.user.get_full_name }}</strong> 
-                                • {{ comment.created_at }}
-                            </p>
-                        </div>
+                <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm px-4 py-3 rounded-xl border border-white/20">
+                    <div class="p-2 bg-white/10 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                        </svg>
                     </div>
-                </div>
-            {% empty %}
-                <p class="text-gray-500 italic">No comments yet. Be the first to share your thoughts.</p>
-            {% endfor %}
-        </div>
-
-        <!-- Comment Form -->
-        <form method="post" class="mt-6">
-            {% csrf_token %}
-            {{ comment_form.as_p }}
-            <button type="submit" class="mt-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-medium shadow-sm transition">
-                Post Comment
-            </button>
-        </form>
-    </div>
-
-    <!-- Task Progress -->
-    <div id="progress" class="bg-white rounded-2xl shadow p-6 border mt-8 scroll-mt-24">
-        <h2 class="text-xl font-semibold mb-4">Task Progress</h2>
-
-        <div class="w-full bg-gray-200 rounded-full h-3 mb-3">
-            <div class="bg-green-500 h-3 rounded-full transition-all duration-300" style="width: {{ task.progress }}%"></div>
-        </div>
-        <p class="text-sm text-gray-600 mb-4">{{ task.progress }}% complete</p>
-
-        <!-- Deliverable List -->
-        <ul class="space-y-3  max-h-96 overflow-x-auto">
-            {% for deliverable in deliverables %}
-                <li class="flex items-center justify-between bg-gray-50 p-3 rounded-lg border">
-                    <div class="">
-                        <p class="font-medium {% if deliverable.is_done %}line-through text-gray-500{% endif %}">
-                            {{ deliverable.title }}
+                    <div>
+                        <p class="text-sm text-indigo-200">Deadline</p>
+                        <p class="font-semibold {% if task.is_overdue %}text-red-300{% endif %}">
+                            {{ task.deadline|date:"M d, Y"|default:"No deadline" }}
                         </p>
-                        {% if deliverable.description %}
-                            <p class="text-sm text-gray-500">{{ deliverable.description }}</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm px-4 py-3 rounded-xl border border-white/20">
+                    <div class="p-2 bg-white/10 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-sm text-indigo-200">Assigned</p>
+                        <p class="font-semibold">{{ assigned_memberships.count }} user{{ assigned_memberships.count|pluralize }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+        <!-- Left Column -->
+        <div class="xl:col-span-2 space-y-8">
+            <!-- Required Skills Card -->
+            <div id="required-skills" class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 scroll-mt-24">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-bold text-gray-900 flex items-center gap-3">
+                        <div class="p-2 bg-indigo-100 rounded-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-indigo-600" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M6.672 1.911a1 1 0 10-1.932.518l.259.966a1 1 0 001.932-.518l-.26-.966zM2.429 4.74a1 1 0 10-.517 1.932l.966.259a1 1 0 00.517-1.932l-.966-.26zm8.814-.569a1 1 0 00-1.415-1.414l-.707.707a1 1 0 101.415 1.415l.707-.708zm-7.071 7.072l.707-.707A1 1 0 003.465 9.12l-.708.707a1 1 0 001.415 1.415zm3.2-5.171a1 1 0 00-1.3 1.3l4 10a1 1 0 001.823.075l1.38-2.759 3.018 3.02a1 1 0 001.414-1.415l-3.019-3.02 2.76-1.379a1 1 0 00-.076-1.822l-10-4z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        Required Skills ({{ task.required_skills.count }})
+                    </h2>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+                    {% for skill in task.required_skills.all %}
+                        <span class="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-50 to-purple-50 text-indigo-700 px-4 py-2.5 rounded-xl text-sm font-semibold border border-indigo-100 hover:shadow-md transition-all duration-200 hover:scale-105">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                            </svg>
+                            {{ skill }}
+                        </span>
+                    {% empty %}
+                        <div class="text-center py-8 text-gray-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-gray-300 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                            </svg>
+                            <p>No skills specified for this task</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Assigned Users Card -->
+            <div id="assigned-users" class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 scroll-mt-24">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-bold text-gray-900 flex items-center gap-3">
+                        <div class="p-2 bg-green-100 rounded-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-600" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z" />
+                            </svg>
+                        </div>
+                        Assigned Team ({{ assigned_memberships.count }})
+                    </h2>
+                    {% if task.group.created_by == user.profile %}
+                        <a href="{% url 'tasks:assign_task' group_uuid=task.group.uuid task_slug=task.slug %}"
+                           class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl font-medium transition-all duration-200 hover:shadow-lg hover:scale-105">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+                            </svg>
+                            Assign Users
+                        </a>
+                    {% endif %}
+                </div>
+
+                {% if assigned_memberships %}
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        {% for membership in assigned_memberships %}
+                            <div class="group p-4 bg-gray-50 border border-gray-200 rounded-xl hover:shadow-lg hover:border-indigo-200 transition-all duration-300 transform hover:-translate-y-1">
+                                <div class="flex items-center gap-4">
+                                    <div class="relative">
+                                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center font-bold text-white text-lg shadow-lg">
+                                            {{ membership.user.user.first_name|slice:":1" }}{{ membership.user.user.last_name|slice:":1" }}
+                                        </div>
+                                        {% if membership.user.user.is_active %}
+                                            <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white"></div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <p class="font-semibold text-gray-800 truncate group-hover:text-indigo-700 transition-colors">
+                                            {{ membership.user.user.get_full_name }}
+                                        </p>
+                                        <p class="text-sm text-gray-500">{{ membership.get_role_display }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-8">
+                        <div class="w-16 h-16 mx-auto bg-gray-100 rounded-full flex items-center justify-center mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                            </svg>
+                        </div>
+                        <p class="text-gray-500 mb-4">No users assigned to this task yet</p>
+                        {% if task.group.created_by == user.profile %}
+                            <a href="{% url 'tasks:assign_task' group_uuid=task.group.uuid task_slug=task.slug %}"
+                               class="inline-flex items-center gap-2 text-indigo-600 hover:text-indigo-700 font-medium">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+                                </svg>
+                                Assign the first user
+                            </a>
                         {% endif %}
                     </div>
+                {% endif %}
+            </div>
 
+            <!-- Task Progress & Deliverables -->
+            <div id="progress" class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 scroll-mt-24">
+                <h2 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-3">
+                    <div class="p-2 bg-blue-100 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-4.293 4.293a1 1 0 01-1.414-1.414l5-5a1 1 0 011.414 0L11 10.586 14.586 7H12z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    Task Progress
+                </h2>
+
+                <!-- Progress Bar -->
+                <div class="mb-8">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm font-medium text-gray-700">Completion</span>
+                        <span class="text-lg font-bold text-gray-900">{{ task.progress }}%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+                        <div class="bg-gradient-to-r from-green-500 to-emerald-600 h-3 rounded-full transition-all duration-1000 ease-out" 
+                             style="width: {{ task.progress }}%"></div>
+                    </div>
+                </div>
+
+                <!-- Deliverables List -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Deliverables</h3>
                     
-                    <form method="post" class="inline">
-                        {% csrf_token %}
-                        <input type="hidden" name="deliverable_id" value="{{ deliverable.id }}">
-                        <button type="submit" name="toggle_done" 
-                                class="px-3 py-1 rounded-lg text-sm font-medium 
-                                {% if deliverable.is_done %}
-                                    bg-green-100 text-green-700 hover:bg-green-200
+                    {% for deliverable in deliverables %}
+                        <div class="group p-4 bg-gray-50 border border-gray-200 rounded-xl hover:shadow-md transition-all duration-200 {% if deliverable.is_done %}bg-green-50 border-green-200{% endif %}">
+                            <div class="flex items-start justify-between">
+                                <div class="flex items-start gap-3 flex-1">
+                                    <div class="mt-1">
+                                        {% if deliverable.is_done %}
+                                            <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-white" viewBox="0 0 20 20" fill="currentColor">
+                                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                                </svg>
+                                            </div>
+                                        {% else %}
+                                            <div class="w-6 h-6 border-2 border-gray-300 rounded-full group-hover:border-indigo-400 transition-colors"></div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-gray-900 {% if deliverable.is_done %}line-through text-gray-500{% endif %}">
+                                            {{ deliverable.title }}
+                                        </p>
+                                        {% if deliverable.is_done %}<span class="text-xs text-gray-500"><b>Completed:</b> {{ deliverable.completed_at|date:"M d, Y H:i" }}</span>{% endif %}
+                                        {% if deliverable.description %}
+                                            <p class="text-sm text-gray-600 mt-1">{{ deliverable.description }}</p>
+                                        {% endif %}
+                                        <div class="flex items-center gap-4 mt-2 text-xs text-gray-500">
+                                            <span class="flex items-center gap-1">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+                                                </svg>
+                                                {{ deliverable.assigned_to.user.user.get_full_name|default:"Unassigned" }}
+                                            </span>
+                                            {% if deliverable.deadline %}
+                                                <p class="flex items-center gap-1 font-medium">Deadline:
+                                                    <span class="flex items-center gap-1 text-red-500 font-medium">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                                                        </svg>
+                                                        {{ deliverable.deadline|date:"M d, Y" }}
+                                                    </span>
+                                                </p>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                {% if request.user.profile == deliverable.assigned_to.user %}
+                                    <form method="post" class="ml-4">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="deliverable_id" value="{{ deliverable.id }}">
+                                        <button type="submit" name="toggle_done" 
+                                                class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 
+                                                       {% if deliverable.is_done %}
+                                                           bg-green-100 text-green-700 hover:bg-green-200
+                                                       {% else %}
+                                                           bg-gray-200 text-gray-700 hover:bg-gray-300
+                                                       {% endif %}">
+                                            {% if deliverable.is_done %}Completed{% else %}Mark Done{% endif %}
+                                        </button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% empty %}
+                        <div class="text-center py-8 text-gray-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-gray-300 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                            </svg>
+                            <p>No deliverables yet</p>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Add Deliverable Form (Leader only) -->
+                {% if is_leader %}
+                    <div class="mt-8 pt-6 border-t border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Add New Deliverable</h3>
+                        <form method="post" class="space-y-4 bg-gray-50 p-4 rounded-xl">
+                            {% csrf_token %}
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="{{ deliverable_form.title.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                                        Title *
+                                    </label>
+                                    {{ deliverable_form.title }}
+                                </div>
+                                <div>
+                                    <label for="{{ deliverable_form.assigned_to.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                                        Assign To
+                                    </label>
+                                    {{ deliverable_form.assigned_to }}
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="{{ deliverable_form.deadline.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                                        Deadline
+                                    </label>
+                                    {{ deliverable_form.deadline }}
+                                </div>
+                                <div>
+                                    <label for="{{ deliverable_form.description.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                                        Description
+                                    </label>
+                                    {{ deliverable_form.description }}
+                                </div>
+                            </div>
+                            <div class="pt-2">
+                                <button type="submit" name="add_deliverable"
+                                        class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-medium transition-all duration-200 hover:shadow-lg transform hover:scale-105">
+                                    Add Deliverable
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="space-y-8">
+            <!-- Task Submissions -->
+            {% if task.group.created_by == user.profile or is_assigned %}
+                <div id="submissions" class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 scroll-mt-24">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold text-gray-900 flex items-center gap-3">
+                            <div class="p-2 bg-purple-100 rounded-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-600" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            Submissions ({{ task.submissions.count }})
+                        </h2>
+                        <a href="{% url 'tasks:submit_task' group_uuid=task.group.uuid task_slug=task.slug %}" 
+                           class="inline-flex items-center gap-2 text-indigo-600 hover:text-indigo-700 font-medium text-sm">
+                            Add
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="space-y-4">
+                        {% for submission in task.submissions.all|slice:":3" %}
+                            <div class="p-4 bg-gray-50 max-h-96 overflow-y-auto border border-gray-200 rounded-xl hover:shadow-md transition-all duration-200">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div>
+                                        <p class="font-semibold text-gray-800 text-sm">
+                                            {{ submission.user.user.get_full_name|default:submission.user.user.username }}
+                                        </p>
+                                        <p class="text-xs text-gray-500 mt-1">
+                                            {{ submission.submitted_at|date:"M d, Y H:i" }}
+                                        </p>
+                                    </div>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                                        {% if submission.approval_status == 'approved' %}
+                                            bg-green-100 text-green-800
+                                        {% elif submission.approval_status == 'pending' %}
+                                            bg-yellow-100 text-yellow-800
+                                        {% else %}
+                                            bg-red-100 text-red-800
+                                        {% endif %}">
+                                        {{ submission.approval_status|title }}
+                                    </span>
+                                </div>
+                                
+                                {% if submission.file %}
+                                    <a href="{{ submission.file.url }}" download 
+                                       class="inline-flex items-center gap-2 text-indigo-600 hover:text-indigo-700 font-medium text-sm">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                        </svg>
+                                        Download {{ submission.filename }}
+                                    </a>
                                 {% else %}
-                                    bg-gray-200 hover:bg-gray-300
-                                {% endif %}">
-                            {% if deliverable.is_done %}✓ Done{% else %}Mark Done{% endif %}
+                                    <p class="text-sm text-gray-500 italic">No file uploaded</p>
+                                {% endif %}
+
+                                <div class="mt-3 pt-3 border-t border-gray-200">
+                                    <a href="{% url 'tasks:update_submission_status' submission.uuid %}"
+                                       class="inline-flex items-center gap-1 text-sm text-gray-600 hover:text-gray-800 transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                            <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
+                                        </svg>
+                                        Update Status
+                                    </a>
+                                </div>
+                            </div>
+                        {% empty %}
+                            <div class="text-center py-6 text-gray-500">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-gray-300 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                                </svg>
+                                <p>No submissions yet</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    {% if task.submissions.count > 3 %}
+                        <div class="mt-4 pt-4 border-t border-gray-200 text-center">
+                            <a href="{% url 'tasks:submit_task' group_uuid=task.group.uuid task_slug=task.slug %}" 
+                               class="text-indigo-600 hover:text-indigo-700 font-medium text-sm">
+                                View all {{ task.submissions.count }} submissions
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            <!-- Comments Section -->
+            <div id="comments" class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 scroll-mt-24">
+                <h2 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-3">
+                    <div class="p-2 bg-orange-100 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-orange-600" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M18 5v8a2 2 0 01-2 2h-5l-5 4v-4H4a2 2 0 01-2-2V5a2 2 0 012-2h12a2 2 0 012 2zM7 8H5v2h2V8zm2 0h2v2H9V8zm6 0h-2v2h2V8z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    Comments ({{ comments.count }})
+                </h2>
+
+                <!-- Comments List -->
+                <div class="space-y-4 mb-6 max-h-96 overflow-y-auto pr-2">
+                    {% for comment in comments %}
+                        <div class="p-4 bg-gray-50 border border-gray-200 rounded-xl hover:shadow-sm transition-all duration-200">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center font-semibold text-indigo-600 text-sm flex-shrink-0">
+                                    {{ comment.user.first_name|slice:":1" }}{{ comment.user.last_name|slice:":1" }}
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-sm text-gray-800 leading-relaxed">{{ comment.content }}</p>
+                                    <p class="mt-2 text-xs text-gray-500">
+                                        <strong>{{ comment.user.get_full_name }}</strong> 
+                                        • {{ comment.created_at|timesince }} ago
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <div class="text-center py-6 text-gray-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-gray-300 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                            </svg>
+                            <p>No comments yet</p>
+                            <p class="text-sm mt-1">Be the first to share your thoughts</p>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Comment Form -->
+                <form method="post" class="mt-6">
+                    {% csrf_token %}
+                    <div class="space-y-4">
+                        <div>
+                            <label for="{{ comment_form.content.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                                Add a comment
+                            </label>
+                            {{ comment_form.content }}
+                        </div>
+                        <button type="submit" 
+                                class="w-full bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-3 rounded-xl font-medium transition-all duration-200 hover:shadow-lg transform hover:scale-105 flex items-center justify-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                            </svg>
+                            Post Comment
                         </button>
-                    </form>
-                    
-                </li>
-            {% empty %}
-                <p class="text-gray-500 italic">No deliverables yet.</p>
-            {% endfor %}
-        </ul>
-
-        {% if is_leader %}
-            <!-- Add Deliverable Form -->
-            <form method="post" class="mt-6">
-                {% csrf_token %}
-                {{ deliverable_form.as_p }}
-                <button type="submit" name="add_deliverable" 
-                        class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-medium">
-                    Add Deliverable
-                </button>
-            </form>
-        {% endif %}
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
-
 </div>
 
-<!-- 🧭 Hybrid Quick Navigation -->
-<div>
-  <!-- 🌐 Desktop Sticky Sidebar -->
-  <aside class="hidden lg:block fixed right-0 top-32 w-52 bg-white shadow-lg border border-gray-200 rounded-2xl p-5 z-40">
-    <h4 class="text-base font-bold text-gray-800 mb-4">Quick Navigation</h4>
-    <nav class="text-sm">
-      <a href="#task-header" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700">Overview</a>
-      <a href="#required-skills" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700">Required Skills</a>
-      <a href="#assigned-users" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700">Assigned Users</a>
-      {% if is_leader %}
-      <a href="#submissions" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700">Submissions</a>
-      {% endif %}
-      <a href="#comments" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700">Comments</a>
-      <a href="#progress" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700">Progress</a>
-    </nav>
-  </aside>
-
-  <!-- 📱 Mobile Floating Menu -->
-  <div class="fixed bottom-6 right-6 z-50 lg:hidden" x-data="{ open: false }" x-cloak>
+<!-- Enhanced Floating Navigation -->
+<div x-data="{ open: false }" x-cloak>
     <!-- Toggle Button -->
     <button @click="open = !open"
-            class="w-14 h-14 rounded-full bg-indigo-600 text-white shadow-lg flex items-center justify-center hover:bg-indigo-700 transition">
-      <svg x-show="!open" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M12 3v18" />
-      </svg>
-      <svg x-show="open" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-      </svg>
+            :class="open ? 'bg-indigo-700 rotate-45' : 'bg-indigo-600'"
+            class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full text-white shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-2xl">
+        <svg x-show="!open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg x-show="open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
     </button>
 
-    <!-- Floating Menu -->
+    <!-- Navigation Menu -->
     <div x-show="open"
-         x-transition
-         class="absolute bottom-16 right-0 bg-white shadow-2xl rounded-2xl border p-4 space-y-2 w-56">
-      <h4 class="text-sm font-semibold text-gray-700 mb-2">Quick Navigation</h4>
-      <div class="flex flex-col space-y-2 text-sm indent-2">
-        <a href="#task-header" class="block text-gray-700 hover:text-indigo-700">Overview</a>
-        <a href="#required-skills" class="block text-gray-700 hover:text-indigo-700">Required Skills</a>
-        <a href="#assigned-users" class="block text-gray-700 hover:text-indigo-700">Assigned Users</a>
-        {% if is_leader %}
-          <a href="#submissions" class="block text-gray-700 hover:text-indigo-700">Submissions</a>
-        {% endif %}
-        <a href="#comments" class="block text-gray-700 hover:text-indigo-700">Comments</a>
-        <a href="#progress" class="block text-gray-700 hover:text-indigo-700">Progress</a>
-      </div>
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0 scale-95"
+         x-transition:enter-end="opacity-100 scale-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100 scale-100"
+         x-transition:leave-end="opacity-0 scale-95"
+         class="fixed bottom-20 right-6 z-40 bg-white/95 backdrop-blur-lg shadow-2xl rounded-2xl border border-gray-200 p-4 w-64">
+        <h4 class="text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-indigo-600" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z" clip-rule="evenodd" />
+            </svg>
+            Quick Navigation
+        </h4>
+        <div class="space-y-2">
+            <a href="#task-header" @click="open = false" class="flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:text-indigo-700 hover:bg-indigo-50 rounded-lg transition-colors">
+                <div class="w-2 h-2 bg-indigo-500 rounded-full"></div>
+                Task Overview
+            </a>
+            <a href="#required-skills" @click="open = false" class="flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:text-indigo-700 hover:bg-indigo-50 rounded-lg transition-colors">
+                <div class="w-2 h-2 bg-purple-500 rounded-full"></div>
+                Required Skills
+            </a>
+            <a href="#assigned-users" @click="open = false" class="flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:text-indigo-700 hover:bg-indigo-50 rounded-lg transition-colors">
+                <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                Assigned Team
+            </a>
+            {% if is_leader %}
+            <a href="#submissions" @click="open = false" class="flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:text-indigo-700 hover:bg-indigo-50 rounded-lg transition-colors">
+                <div class="w-2 h-2 bg-purple-500 rounded-full"></div>
+                Submissions
+            </a>
+            {% endif %}
+            <a href="#progress" @click="open = false" class="flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:text-indigo-700 hover:bg-indigo-50 rounded-lg transition-colors">
+                <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                Progress & Deliverables
+            </a>
+            <a href="#comments" @click="open = false" class="flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:text-indigo-700 hover:bg-indigo-50 rounded-lg transition-colors">
+                <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                Comments
+            </a>
+        </div>
     </div>
-  </div>
-</div>
-
 </div>
 
 {% endblock %}

@@ -2,7 +2,7 @@ from django import forms
 
 from .models import Task, GroupMembership, TaskSubmission, TaskComment, Deliverable
 
-from accounts.models import Skill
+from accounts.models import Skill, Userprofile
 
 INPUT_CLASSES = "w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-400 focus:outline-none"
 
@@ -108,15 +108,36 @@ class TaskCommentForm(forms.ModelForm):
 class DeliverableForm(forms.ModelForm):
     class Meta:
         model = Deliverable
-        fields = ['title', 'description']
+        fields = ["title", "description", "assigned_to", "deadline"]
         widgets = {
-            'title': forms.TextInput(attrs={
-                'class': INPUT_CLASSES,
-                'placeholder': 'Enter deliverable title...'
-            }),
-            'description': forms.Textarea(attrs={
-                'rows': 2,
-                'class': INPUT_CLASSES,
-                'placeholder': 'Optional description...'
-            }),
+            "title": forms.TextInput(attrs={
+                "class": INPUT_CLASSES, 
+                "placeholder": "Enter deliverable title..."
+                }),
+            "description": forms.Textarea(attrs={
+                "rows": 2, 
+                "class": INPUT_CLASSES, 
+                "placeholder": "Optional description..."
+                }),
+            "assigned_to": forms.Select(attrs={
+                "class": INPUT_CLASSES
+                }),
+            "deadline": forms.DateInput(attrs={
+                "type": "date", 
+                "class": INPUT_CLASSES
+                }),
         }
+
+    def __init__(self, *args, **kwargs):
+        task = kwargs.pop("task", None)
+        super().__init__(*args, **kwargs)
+
+        if task:
+            # Only keep group members that are recommended by task
+            qs = task.assigned_to.all()
+            self.fields["assigned_to"].queryset = qs
+
+            # Customize labels for better readability
+            self.fields["assigned_to"].label_from_instance = (
+                lambda obj: f"{obj.user.user.first_name} {obj.user.user.last_name} - {obj.role.capitalize().replace('_', ' ')}"
+            )

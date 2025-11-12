@@ -167,6 +167,10 @@ def discussion_board(request, group_uuid):
     group = get_object_or_404(Group, uuid=group_uuid)
     threads = group.threads.all()
 
+    if request.user.profile not in group.members.all():
+        messages.error(request, "You are not a member of this group.")
+        return redirect('groups:group_details', uuid=group_uuid)
+
     if request.method == 'POST':
         form = DiscussionThreadForm(request.POST)
         if form.is_valid():

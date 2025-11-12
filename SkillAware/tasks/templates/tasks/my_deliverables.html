@@ -1,0 +1,57 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}My Deliverables{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-8">
+  <h1 class="text-2xl font-bold mb-6">My Deliverables ({{ deliverables.count }})</h1>
+
+  {% if deliverables %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for deliverable in deliverables %}
+        <div class="bg-white shadow-md rounded-2xl p-5 border border-gray-100">
+          <div class="flex justify-between items-start">
+            <div>
+              <h2 class="text-lg font-semibold text-gray-900">{{ deliverable.title }}</h2>
+              <p class="text-sm text-gray-600">{{ deliverable.task.title }} <strong>({{ deliverable.task.group.name }})</strong></p>
+            </div>
+            {% if deliverable.is_done %}
+              <span class="bg-green-100 text-green-800 text-xs font-medium px-3 py-1 rounded-full">Done</span>
+            {% else %}
+              <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-3 py-1 rounded-full">Pending</span>
+            {% endif %}
+          </div>
+
+          {% if deliverable.description %}
+            <p class="text-gray-700 text-sm mt-3">{{ deliverable.description }}</p>
+          {% endif %}
+
+          <div class="mt-4 text-sm text-gray-500">
+            <p><strong>Deadline:</strong>
+              {% if deliverable.deadline %}
+                {{ deliverable.deadline }}
+              {% else %}
+                <em>Not set</em>
+              {% endif %}
+            </p>
+
+            {% if deliverable.completed_at %}
+              <p><strong>Completed at:</strong> {{ deliverable.completed_at|date:"M d, Y H:i" }}</p>
+            {% endif %}
+          </div>
+
+          <div class="mt-5 flex justify-end">
+            <a href="{% url 'tasks:task_detail' deliverable.task.group.uuid deliverable.task.slug %}"
+               class="text-blue-600 hover:underline text-sm">View Task</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="text-center py-16 text-gray-500">
+      <p>You currently have no deliverables assigned.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

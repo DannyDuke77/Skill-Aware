@@ -73,12 +73,12 @@ def task_detail(request, group_uuid, task_slug):
     is_assigned = assigned_memberships.filter(user=request.user.profile).exists()
 
     comment_form = TaskCommentForm()
-    deliverable_form = DeliverableForm()
+    deliverable_form = DeliverableForm(task=task)
 
     if request.method == "POST":
         # Add Deliverable
         if 'add_deliverable' in request.POST:
-            deliverable_form = DeliverableForm(request.POST)
+            deliverable_form = DeliverableForm(request.POST, task=task)
             if deliverable_form.is_valid():
                 deliverable = deliverable_form.save(commit=False)
                 deliverable.task = task
@@ -90,6 +90,10 @@ def task_detail(request, group_uuid, task_slug):
         elif 'toggle_done' in request.POST:
             deliverable_id = request.POST.get('deliverable_id')
             deliverable = get_object_or_404(Deliverable, id=deliverable_id, task=task)
+            if deliverable.is_done:
+                messages.error(request, "Cannot mark a deliverable as done more than once.")
+                return redirect('tasks:task_detail', group_uuid=group_uuid, task_slug=task_slug)
+            
             deliverable.is_done = not deliverable.is_done
             deliverable.completed_by = request.user.profile if deliverable.is_done else None
             deliverable.save()
@@ -118,6 +122,25 @@ def task_detail(request, group_uuid, task_slug):
         "is_leader": is_leader,
         "is_assigned": is_assigned,
         "deliverable_form": deliverable_form,
+    })
+
+@login_required
+def my_deliverables(request):
+    """
+    Show all deliverables assigned to the logged-in user's group memberships.
+    """
+    user_profile = request.user.profile  # assuming you use Userprofile for extended user data
+    deliverables = Deliverable.objects.filter(assigned_to__user=user_profile).select_related(
+        "task", "task__group", "assigned_to"
+    ).order_by("-created_at")
+
+    pending = deliverables.filter(is_done=False)
+    completed = deliverables.filter(is_done=True)
+
+    return render(request, "tasks/my_deliverables.html", {
+        "deliverables": deliverables,
+        "pending": pending,
+        "completed": completed,
     })
 
 
