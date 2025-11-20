@@ -98,6 +98,14 @@
                     </svg>
                     Edit
                 </a>
+
+                <a href="{% url 'groups:generate_report' group.uuid %}"
+                    class="flex items-center gap-1 bg-purple-600 hover:bg-purple-700 text-white px-3 py-2 rounded-xl shadow hover:shadow-lg transition duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 12h12M6 12l3-3m-3 3 3 3m6-3a9 9 0 1 0-18 0 9 9 0 0 0 18 0Z" />
+                        </svg>
+                        Generate Report
+                </a>
             {% endif %}
             
             {% if request.user.profile in group.members.all %}
