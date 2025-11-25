@@ -106,7 +106,7 @@ def task_detail(request, group_uuid, task_slug):
             if comment_form.is_valid():
                 comment = comment_form.save(commit=False)
                 comment.task = task
-                comment.user = request.user.profile
+                comment.user = request.user
                 comment.save()
                 messages.success(request, "Comment added successfully.")
                 return redirect('tasks:task_detail', group_uuid=group_uuid, task_slug=task_slug)
